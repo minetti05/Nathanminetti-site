@@ -1,8 +1,8 @@
-/* Uncredited: same system as the rest of the site, set as a one-page treatment. */
+/* UNCREDITED: a type-led one-page treatment in the site's own system. No images. */
 
 .head {
   padding-top: clamp(3.5rem, 1.5rem + 6vw, 8rem);
-  padding-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
 .eyebrow {
@@ -12,45 +12,31 @@
 }
 
 .title {
-  font-size: clamp(3.5rem, 1rem + 10vw, 11rem);
+  font-size: clamp(3.25rem, 0.5rem + 11vw, 12rem);
   font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
 }
 
 .logline {
-  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
-  max-width: 24em;
+  margin-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+  max-width: 22em;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--fs-h3);
-  line-height: 1.25;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  line-height: 1.2;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
 }
 
-.hero {
-  padding-top: 0;
-}
-
-.still {
-  width: 100%;
-  height: auto; /* original proportions, never cropped */
-}
-
-.stillEmpty {
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(1rem, 0.5rem + 2vw, 2rem);
-  background: var(--light-grey);
-}
-
-/* Rail heading + content, like the case study body */
-.split {
+/* Each section: heading in a rail, text in a reading column */
+.block {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
-  row-gap: 1.25rem;
+  row-gap: 1rem;
   align-items: start;
+  padding-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
 
 .rail {
@@ -61,108 +47,87 @@
   line-height: 1.1;
 }
 
-.prose {
-  grid-column: 4 / span 7;
+.body {
+  grid-column: 4 / span 8;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   font-size: var(--fs-lead);
   line-height: 1.55;
+}
+.body > p {
   max-width: 36em;
 }
-.prose p + p {
-  margin-top: 1.1rem;
+.body > p + p {
+  margin-top: 1.25rem;
 }
-.proseLead {
+
+.lead {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
   line-height: 1.3;
 }
 
-.format {
-  grid-column: 4 / span 9;
+/* Season 1: an editorial running order */
+.episodes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 2rem;
 }
-.format li {
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+.episode {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
 }
-.formatLabel {
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
+.episode:first-child {
+  padding-top: 0;
+}
+.episode:last-child {
+  border-bottom: 0;
+}
+.epNum {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--olive); /* large type only */
+  font-variant-numeric: lining-nums;
+}
+.epText {
+  max-width: 38em;
+}
+.country {
+  font-weight: 600;
 }
 
-.poc {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 2rem;
-  align-items: end;
+.credits {
+  font-size: var(--fs-small);
 }
-.pocImage {
-  grid-column: 1 / span 7;
-}
-.pocText {
-  grid-column: 9 / span 4;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
-}
-.pocText p + p {
-  margin-top: 1rem;
-}
-.pocTitle {
-  font-size: var(--fs-h1);
-  font-weight: 300;
-  line-height: 1;
-  margin-bottom: 1.25rem;
+.creditsLabel {
+  font-weight: 500;
 }
 
-.role {
+.ask {
   font-family: var(--font-serif);
   font-size: var(--fs-h2);
   font-weight: 300;
-  line-height: 1.1;
-  margin-bottom: 1rem;
+  line-height: 1.15;
 }
-
-.credentialsText {
-  max-width: 36em;
-  font-size: var(--fs-lead);
-  margin-bottom: 2rem;
-}
-
 .cta {
-  display: grid;
-  justify-items: start;
-  gap: 2rem;
+  margin-top: 2rem;
 }
-.ctaLine {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h1);
-  font-weight: 300;
-  line-height: 1.05;
-  max-width: 16em;
+
+.note {
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  font-size: var(--fs-label);
+  color: var(--olive-text);
 }
 
 @media (max-width: 62rem) {
   .rail,
-  .prose,
-  .format,
-  .pocImage,
-  .pocText {
+  .body {
     grid-column: 1 / -1;
   }
-  .prose {
+  .body {
     border-top: 0;
     padding-top: 0;
-  }
-}
-
-@media (max-width: 48rem) {
-  .format {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

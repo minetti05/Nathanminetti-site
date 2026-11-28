@@ -1,75 +1,62 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import fs from "node:fs";
-import path from "node:path";
-import { imageSize } from "image-size";
-import { ProofList, pageStyles as s } from "@/components/PageBlocks";
-import { Photo } from "@/components/Photo";
 import { Text } from "@/components/Text";
-import { getPage } from "@/lib/content";
+import { getAllWork, getPage } from "@/lib/content";
 import u from "./uncredited.module.css";
 
-type Img = { src: string; alt: string; placeholder: string };
 type Uncredited = {
   title: string;
   description: string;
   eyebrow: string;
   logline: string;
-  heroImage: Img;
-  ideaHeading: string;
-  idea: string[];
+  premiseHeading: string;
+  premise: string;
   formatHeading: string;
-  format: { label: string; text: string }[];
-  pocHeading: string;
-  poc: { title: string; text: string[]; image: Img };
-  roleHeading: string;
-  role: string;
-  roleText: string;
-  credentialsHeading: string;
-  credentialsText: string;
-  credentials: string[];
-  cta: { line: string; label: string; href: string };
+  format: string;
+  seasonHeading: string;
+  episodes: { country: string; line: string }[];
+  whyNowHeading: string;
+  whyNow: string;
+  howHeading: string;
+  how: string;
+  creatorHeading: string;
+  creator: string;
+  creditsLabel: string;
+  credits: string[];
+  askHeading: string;
+  ask: string;
+  cta: { label: string; href: string };
+  footerNote: string;
 };
 
 const page = getPage<Uncredited>("uncredited");
 
 // Unlisted: never in the nav or sitemap, and noindex whatever the launch setting.
 export const metadata: Metadata = {
-  title: page.title,
-  description: page.description.replace(/\[[^\]]*\]/g, "").trim() || undefined,
+  title: "Uncredited",
+  description: page.description,
   robots: { index: false, follow: false, nocache: true },
 };
 
-/** An image at its own proportions, or a visible placeholder frame until one is supplied. */
-function Still({ img, sizes, priority = false }: { img: Img; sizes: string; priority?: boolean }) {
-  const file = img.src ? path.join(process.cwd(), "public", img.src) : "";
-  if (file && fs.existsSync(file)) {
-    const { width, height } = imageSize(fs.readFileSync(file));
-    if (width && height) {
-      return (
-        <Photo
-          src={img.src}
-          alt={img.alt}
-          width={width}
-          height={height}
-          sizes={sizes}
-          className={u.still}
-          priority={priority}
-        />
-      );
-    }
-  }
+function Block({ id, heading, children }: { id: string; heading: string; children: React.ReactNode }) {
   return (
-    <div className={u.stillEmpty}>
-      <Text>{img.placeholder}</Text>
-    </div>
+    <section className={`wrap ${u.block}`} aria-labelledby={id}>
+      <h2 id={id} className={u.rail}>
+        {heading}
+      </h2>
+      <div className={u.body}>{children}</div>
+    </section>
   );
 }
 
 export default function UncreditedPage() {
+  const work = getAllWork();
+  const credits = page.credits
+    .map((slug) => work.find((c) => c.slug === slug))
+    .filter((c) => c !== undefined);
+
   return (
-    <>
-      {/* Title + logline */}
+    <article className={u.page}>
       <header className={`wrap ${u.head}`}>
         <p className={u.eyebrow}>{page.eyebrow}</p>
         <h1 className={u.title}>{page.title}</h1>
@@ -78,102 +65,70 @@ export default function UncreditedPage() {
         </p>
       </header>
 
-      <div className={`wrap ${u.hero}`}>
-        <Still img={page.heroImage} sizes="100vw" priority />
-      </div>
+      <Block id="premise" heading={page.premiseHeading}>
+        <p className={u.lead}>
+          <Text>{page.premise}</Text>
+        </p>
+      </Block>
 
-      {/* The idea */}
-      <section className={`wrap ${s.section} ${u.split}`} aria-labelledby="idea-heading">
-        <h2 id="idea-heading" className={u.rail}>
-          {page.ideaHeading}
-        </h2>
-        <div className={u.prose}>
-          {page.idea.map((para, i) => (
-            <p key={i} className={i === 0 ? u.proseLead : undefined}>
-              <Text>{para}</Text>
-            </p>
-          ))}
-        </div>
-      </section>
+      <Block id="format" heading={page.formatHeading}>
+        <p>
+          <Text>{page.format}</Text>
+        </p>
+      </Block>
 
-      {/* Format */}
-      <section className={`wrap ${s.section} ${u.split}`} aria-labelledby="format-heading">
-        <h2 id="format-heading" className={u.rail}>
-          {page.formatHeading}
-        </h2>
-        <ul className={u.format}>
-          {page.format.map((f) => (
-            <li key={f.label}>
-              <h3 className={u.formatLabel}>
-                <Text>{f.label}</Text>
-              </h3>
-              <p>
-                <Text>{f.text}</Text>
+      <Block id="season" heading={page.seasonHeading}>
+        <ol className={u.episodes}>
+          {page.episodes.map((e, i) => (
+            <li key={e.country} className={u.episode}>
+              <span className={u.epNum}>{i + 1}</span>
+              <p className={u.epText}>
+                <strong className={u.country}>{e.country}</strong> <Text>{e.line}</Text>
               </p>
             </li>
           ))}
-        </ul>
-      </section>
+        </ol>
+      </Block>
 
-      {/* Proof of concept */}
-      <section className={`wrap ${s.section}`} aria-labelledby="poc-heading">
-        <header className={s.sectionHead}>
-          <h2 id="poc-heading" className={s.sectionTitle}>
-            {page.pocHeading}
-          </h2>
-        </header>
-        <div className={u.poc}>
-          <div className={u.pocImage}>
-            <Still img={page.poc.image} sizes="(min-width: 62rem) 58vw, 100vw" />
-          </div>
-          <div className={u.pocText}>
-            <h3 className={u.pocTitle}>{page.poc.title}</h3>
-            {page.poc.text.map((para, i) => (
-              <p key={i}>
-                <Text>{para}</Text>
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* My role */}
-      <section className={`wrap ${s.section} ${u.split}`} aria-labelledby="role-heading">
-        <h2 id="role-heading" className={u.rail}>
-          {page.roleHeading}
-        </h2>
-        <div className={u.prose}>
-          <p className={u.role}>
-            <Text>{page.role}</Text>
-          </p>
-          <p>
-            <Text>{page.roleText}</Text>
-          </p>
-        </div>
-      </section>
-
-      {/* Producing credentials */}
-      <section className={`wrap ${s.section}`} aria-labelledby="credentials-heading">
-        <header className={s.sectionHead}>
-          <h2 id="credentials-heading" className={s.sectionTitle}>
-            {page.credentialsHeading}
-          </h2>
-        </header>
-        <p className={u.credentialsText}>
-          <Text>{page.credentialsText}</Text>
+      <Block id="why-now" heading={page.whyNowHeading}>
+        <p className={u.lead}>
+          <Text>{page.whyNow}</Text>
         </p>
-        <ProofList slugs={page.credentials} columns={3} />
-      </section>
+      </Block>
 
-      {/* Contact */}
-      <section className={`wrap ${s.section} ${u.cta}`}>
-        <p className={u.ctaLine}>
-          <Text>{page.cta.line}</Text>
+      <Block id="how" heading={page.howHeading}>
+        <p>
+          <Text>{page.how}</Text>
         </p>
-        <Link href={page.cta.href} className="btn btn-primary">
+      </Block>
+
+      <Block id="creator" heading={page.creatorHeading}>
+        <p>
+          <Text>{page.creator}</Text>
+        </p>
+        <p className={u.credits}>
+          <span className={u.creditsLabel}>{page.creditsLabel}:</span>{" "}
+          {credits.map((c, i) => (
+            <span key={c.slug}>
+              <Link href={`/work/${c.slug}`} className="link">
+                {c.client}: {c.project}
+              </Link>
+              {i < credits.length - 1 ? ", " : ""}
+            </span>
+          ))}
+        </p>
+      </Block>
+
+      <Block id="ask" heading={page.askHeading}>
+        <p className={u.ask}>
+          <Text>{page.ask}</Text>
+        </p>
+        <Link href={page.cta.href} className={`btn btn-primary ${u.cta}`}>
           {page.cta.label}
         </Link>
-      </section>
-    </>
+      </Block>
+
+      <p className={`wrap ${u.note}`}>{page.footerNote}</p>
+    </article>
   );
 }
