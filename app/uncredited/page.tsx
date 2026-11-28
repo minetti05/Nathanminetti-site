@@ -22,7 +22,7 @@ type Uncredited = {
   creatorHeading: string;
   creator: string;
   creditsLabel: string;
-  credits: string[];
+  credits: { work: string; label: string; role: string }[];
   askHeading: string;
   ask: string;
   cta: { label: string; href: string };
@@ -50,10 +50,9 @@ function Block({ id, heading, children }: { id: string; heading: string; childre
 }
 
 export default function UncreditedPage() {
-  const work = getAllWork();
-  const credits = page.credits
-    .map((slug) => work.find((c) => c.slug === slug))
-    .filter((c) => c !== undefined);
+  // Only credits whose case page exists are shown.
+  const slugs = new Set(getAllWork().map((c) => c.slug));
+  const credits = page.credits.filter((c) => slugs.has(c.work));
 
   return (
     <article className={u.page}>
@@ -109,10 +108,11 @@ export default function UncreditedPage() {
         <p className={u.credits}>
           <span className={u.creditsLabel}>{page.creditsLabel}:</span>{" "}
           {credits.map((c, i) => (
-            <span key={c.slug}>
-              <Link href={`/work/${c.slug}`} className="link">
-                {c.client}: {c.project}
-              </Link>
+            <span key={c.work}>
+              <Link href={`/work/${c.work}`} className="link">
+                {c.label}
+              </Link>{" "}
+              ({c.role})
               {i < credits.length - 1 ? ", " : ""}
             </span>
           ))}
