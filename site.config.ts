@@ -14,6 +14,13 @@ export const siteConfig = {
    */
   launch: {
     indexable: false,
+    /**
+     * Before launch, these user agents may still read the site so it can be reviewed.
+     * Claude-User is the fetcher Claude uses when you ask it to look at a page; it is not
+     * Anthropic's training crawler (ClaudeBot) or search indexer (Claude-SearchBot), which
+     * stay blocked. Pages keep their noindex tag either way. Empty the list to close it.
+     */
+    reviewAgents: ["Claude-User"],
   },
 
   /**
