@@ -70,8 +70,9 @@
   transition: color var(--t-fast) var(--ease);
 }
 .seriesItem:hover .seriesTitle {
-  color: var(--navy);
-  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
 }
 
 .count {
@@ -194,8 +195,9 @@
   transition: color var(--t-fast) var(--ease);
 }
 .nextLink:hover .nextTitle {
-  color: var(--navy);
-  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
 }
 .allLink {
   grid-column: 10 / span 3;

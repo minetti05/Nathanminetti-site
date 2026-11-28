@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contactItem, getNavItems, siteConfig, type NavItem } from "@/site.config";
+import { MobileMenu } from "./MobileMenu";
 import styles from "./chrome.module.css";
 
 function NavList({ items, className }: { items: NavItem[]; className: string }) {
@@ -37,10 +38,9 @@ export function SiteHeader() {
         */}
         <nav aria-label="Main" className={styles.nav}>
           <NavList items={nav} className={styles.navInline} />
-          <details className={styles.menu}>
-            <summary className={styles.menuButton}>Menu</summary>
+          <MobileMenu className={styles.menu} summaryClassName={styles.menuButton} label="Menu">
             <NavList items={nav} className={styles.navStacked} />
-          </details>
+          </MobileMenu>
         </nav>
       </div>
     </header>

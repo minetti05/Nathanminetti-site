@@ -9,9 +9,8 @@
 }
 .how dd {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  line-height: 1.25;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
 }
 
 /* ---------- Shared workshop body ---------- */
@@ -47,10 +46,10 @@
   border-top: 1px solid var(--ink);
 }
 .outcomeText {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  line-height: 1.25;
-  max-width: 28em;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
+  max-width: 34em;
 }
 
 .outputs {
@@ -81,11 +80,9 @@
   gap: 0.6rem;
 }
 .lines li {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--fs-h3);
-  line-height: 1.25;
-  max-width: 26em;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  max-width: 34em;
 }
 
 /* ---------- Flagship: full width, set largest, on a dark panel ---------- */
@@ -153,9 +150,9 @@
 .agendaAfterwards {
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  line-height: 1.3;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .agendaList {
@@ -180,9 +177,8 @@
 }
 .agendaItemTitle {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1.25;
+  font-weight: 500;
+  line-height: 1.35;
 }
 .agendaDetail {
   display: block;
@@ -208,7 +204,7 @@
   line-height: 1.05;
 }
 .workshopHead .lines li {
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-size: var(--fs-lead);
 }
 
 @media (max-width: 62rem) {

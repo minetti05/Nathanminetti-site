@@ -89,9 +89,9 @@
 .success {
   padding: 2rem 0;
   border-top: 1px solid var(--ink);
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  line-height: 1.3;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 @media (max-width: 48rem) {

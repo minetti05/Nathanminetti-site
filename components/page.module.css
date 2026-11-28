@@ -31,11 +31,8 @@
 .sub {
   grid-column: 1 / span 9;
   margin-top: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--fs-h3);
-  line-height: 1.2;
-  color: var(--ink);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
 }
 
 .lead {
@@ -157,7 +154,9 @@
   position: relative;
 }
 .proofItem:hover .proofTitle {
-  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 .proofItem:hover img {
   transform: scale(1.015);

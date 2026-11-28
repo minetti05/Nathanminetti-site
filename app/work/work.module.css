@@ -30,11 +30,11 @@
 
 .entryYear {
   grid-column: 1 / span 2;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
-  line-height: 1;
-  color: var(--olive); /* large type only */
-  font-variant-numeric: lining-nums;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2em;
 }
 
 .entryMedia {
@@ -49,7 +49,9 @@
   transform: scale(1.015);
 }
 .entryLink:hover .entryTitle {
-  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .entryClient {
@@ -282,10 +284,9 @@
   border-left: 1px solid var(--olive);
 }
 .caseBody blockquote p:first-child {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--fs-h3);
-  line-height: 1.25;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
 }
 .caseBody blockquote p + p {
   margin-top: 0.75rem;
@@ -294,10 +295,10 @@
 }
 
 .why p {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  line-height: 1.3;
-  max-width: 28em;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 34em;
 }
 .why :global(.ph) {
   display: inline-block;
@@ -350,8 +351,9 @@
   transition: color var(--t-fast) var(--ease);
 }
 .nextLink:hover .nextTitle {
-  color: var(--navy);
-  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
 }
 
 .allWork {
