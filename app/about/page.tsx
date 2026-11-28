@@ -16,7 +16,7 @@ type About = {
   description: string;
   headline: string;
   intro: string[];
-  personal?: { draft?: boolean; text: string; linkLabel?: string; href?: string };
+  personal?: { draft?: boolean; text: string; linkLabel?: string; href?: string; textAfter?: string };
   portrait?: { src: string; alt: string };
   timelineHeading: string;
   timeline: Role[];
@@ -83,6 +83,13 @@ export default function AboutPage() {
                   <Link href={page.personal.href} className="link">
                     {page.personal.linkLabel}
                   </Link>
+                )}
+                {page.personal.textAfter && (
+                  <>
+                    {/* A period after the link, so the next sentence starts cleanly */}
+                    {page.personal.href && page.personal.linkLabel ? "." : ""}{" "}
+                    <Text>{page.personal.textAfter}</Text>
+                  </>
                 )}
               </p>
             </div>
