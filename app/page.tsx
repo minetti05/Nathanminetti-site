@@ -41,7 +41,8 @@ async function WorkEntry({ c, lead = false }: { c: CaseStudy; lead?: boolean }) 
     <article className={`${lead ? styles.workLead : styles.workItem} ${styles.workCard}`}>
       <div className={styles.workMedia}>
         {/* Decorative here: the linked title names the case. */}
-        <CaseMedia src={img?.src ?? null} alt="" fit={img?.fit} client={c.client} priority={lead} />
+        {/* Cards always fill the 16:9 frame, album art included */}
+        <CaseMedia src={img?.src ?? null} alt="" fit="cover" client={c.client} priority={lead} />
       </div>
       <div className={styles.workText}>
         <p className={styles.workClient}>
@@ -108,7 +109,8 @@ export default function HomePage() {
     : [];
   const leadProject = projects.find((p) => p.homepageLead) ?? projects[0];
   const otherProjects = projects.filter((p) => p !== leadProject);
-  const leadImage = leadProject?.images[0];
+  const leadImage =
+    leadProject?.images.find((img) => img.file === leadProject.homepageImage) ?? leadProject?.images[0];
 
   return (
     <>

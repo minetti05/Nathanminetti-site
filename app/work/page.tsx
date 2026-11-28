@@ -27,7 +27,7 @@ async function Entry({ c, priority }: { c: CaseStudy; priority: boolean }) {
       <p className={styles.entryYear}>{c.year}</p>
       <div className={styles.entryMedia}>
         {/* Decorative here: the linked title names the case. */}
-        <CaseMedia src={img?.src ?? null} alt="" fit={img?.fit} client={c.client} priority={priority} />
+        <CaseMedia src={img?.src ?? null} alt="" fit="cover" client={c.client} priority={priority} />
       </div>
       <div className={styles.entryText}>
         <p className={styles.entryClient}>

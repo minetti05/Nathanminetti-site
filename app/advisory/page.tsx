@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import {
-  ClosingCta,
-  DraftTag,
-  PageIntro,
-  ProofList,
-  Steps,
-  pageStyles as s,
-  type Step,
-} from "@/components/PageBlocks";
+import Link from "next/link";
+import { ClosingCta, DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
-import { getPage } from "@/lib/content";
+import { getAllWork, getPage } from "@/lib/content";
 import a from "./advisory.module.css";
 
 type Challenge = {
@@ -18,7 +11,7 @@ type Challenge = {
   situation: string;
   bring: string;
   produces: string;
-  proof?: { work: string; line?: string }[];
+  proof?: { work: string; label?: string; line?: string }[];
 };
 
 type Advisory = {
@@ -34,8 +27,6 @@ type Advisory = {
   labels: { situation: string; bring: string; produces: string; proof: string };
   challenges: Challenge[];
   challengeGroups?: { heading: string; count: number }[];
-  methodHeading: string;
-  steps: Step[];
   firstMonth?: {
     heading: string;
     draft?: boolean;
@@ -52,6 +43,10 @@ type Advisory = {
 };
 
 const page = getPage<Advisory>("advisory");
+
+// Featured cases have their own page; others link to their entry on the Work index.
+const work = getAllWork();
+const proofHref = (slug: string) => (work.find((c) => c.slug === slug)?.featured ? `/work/${slug}` : `/work#${slug}`);
 
 export const metadata: Metadata = pageMeta(page.title, page.description);
 
@@ -132,10 +127,18 @@ export default function AdvisoryPage() {
                   </div>
                 </dl>
                 {c.proof && c.proof.length > 0 && (
-                  <div className={a.proof}>
-                    <p className={s.label}>{L.proof}</p>
-                    <ProofList items={c.proof} columns={2} />
-                  </div>
+                  // Compact text links to the case studies, e.g. "Proof: Background Joys · SpongeBob"
+                  <p className={a.proof}>
+                    <span className={a.proofLabel}>{L.proof}:</span>{" "}
+                    {c.proof.map((p, k) => (
+                      <span key={p.work}>
+                        {k > 0 && <span aria-hidden="true"> · </span>}
+                        <Link href={proofHref(p.work)} className="link">
+                          {p.label ?? p.work}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
                 )}
               </div>
             </li>
@@ -144,16 +147,6 @@ export default function AdvisoryPage() {
             </div>
           );
         })}
-      </section>
-
-      {/* Method */}
-      <section className={`wrap ${s.section}`} aria-labelledby="method-heading">
-        <header className={s.sectionHead}>
-          <h2 id="method-heading" className={s.sectionTitle}>
-            {page.methodHeading}
-          </h2>
-        </header>
-        <Steps steps={page.steps} />
       </section>
 
       {/* A typical first month (illustrative) */}

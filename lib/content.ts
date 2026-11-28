@@ -127,6 +127,7 @@ export type PhotoProject = {
   title: string;
   order: number;
   homepageLead?: boolean;
+  homepageImage?: string;
   images: { file: string; alt: string; src?: string; width?: number; height?: number }[];
 };
 

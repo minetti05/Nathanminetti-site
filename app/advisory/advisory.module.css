@@ -93,9 +93,14 @@
 }
 
 .proof {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--rule);
+  font-size: var(--fs-small);
+}
+.proofLabel {
+  color: var(--olive-text);
+  font-weight: 500;
 }
 
 /* The first two challenges carry a little more weight: larger title and lead line */
