@@ -179,6 +179,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--col-gap);
 }
+.proofThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
 .proofLine {
   margin-top: 0.4rem;
   font-size: var(--fs-small);
@@ -292,7 +296,14 @@
   }
 }
 
+@media (max-width: 62rem) {
+  .proofThree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 48rem) {
+  .proofThree,
   .proofTwo {
     grid-template-columns: minmax(0, 1fr);
   }

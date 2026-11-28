@@ -1,0 +1,168 @@
+/* Uncredited: same system as the rest of the site, set as a one-page treatment. */
+
+.head {
+  padding-top: clamp(3.5rem, 1.5rem + 6vw, 8rem);
+  padding-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.eyebrow {
+  font-size: var(--fs-small);
+  color: var(--olive-text);
+  margin-bottom: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+
+.title {
+  font-size: clamp(3.5rem, 1rem + 10vw, 11rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.logline {
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  max-width: 24em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+}
+
+.hero {
+  padding-top: 0;
+}
+
+.still {
+  width: 100%;
+  height: auto; /* original proportions, never cropped */
+}
+
+.stillEmpty {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+  background: var(--light-grey);
+}
+
+/* Rail heading + content, like the case study body */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.rail {
+  grid-column: 1 / span 3;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+}
+
+.prose {
+  grid-column: 4 / span 7;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  max-width: 36em;
+}
+.prose p + p {
+  margin-top: 1.1rem;
+}
+.proseLead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+  line-height: 1.3;
+}
+
+.format {
+  grid-column: 4 / span 9;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 2rem;
+}
+.format li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.formatLabel {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.poc {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 2rem;
+  align-items: end;
+}
+.pocImage {
+  grid-column: 1 / span 7;
+}
+.pocText {
+  grid-column: 9 / span 4;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+.pocText p + p {
+  margin-top: 1rem;
+}
+.pocTitle {
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.role {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.credentialsText {
+  max-width: 36em;
+  font-size: var(--fs-lead);
+  margin-bottom: 2rem;
+}
+
+.cta {
+  display: grid;
+  justify-items: start;
+  gap: 2rem;
+}
+.ctaLine {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: 1.05;
+  max-width: 16em;
+}
+
+@media (max-width: 62rem) {
+  .rail,
+  .prose,
+  .format,
+  .pocImage,
+  .pocText {
+    grid-column: 1 / -1;
+  }
+  .prose {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .format {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

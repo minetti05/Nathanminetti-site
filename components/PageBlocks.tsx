@@ -91,7 +91,7 @@ export async function ProofList({
 }: {
   slugs?: string[];
   items?: { work: string; line?: string }[];
-  columns?: 1 | 2;
+  columns?: 1 | 2 | 3;
 }) {
   const all = getAllWork();
   const wanted = given ?? (slugs ?? []).map((work) => ({ work, line: undefined }));
@@ -100,7 +100,15 @@ export async function ProofList({
     .filter((x): x is { c: NonNullable<typeof x.c>; line: string | undefined } => x.c !== undefined);
   const items = await Promise.all(found.map(async ({ c, line }) => ({ c, line, img: await caseImage(c) })));
   return (
-    <ul className={columns === 2 ? `${styles.proof} ${styles.proofTwo}` : styles.proof}>
+    <ul
+      className={
+        columns === 3
+          ? `${styles.proof} ${styles.proofThree}`
+          : columns === 2
+            ? `${styles.proof} ${styles.proofTwo}`
+            : styles.proof
+      }
+    >
       {items.map(({ c, line, img }) => (
         <li key={c.slug} className={styles.proofItem}>
           {/* Image is decorative here: the linked title below names the case. */}

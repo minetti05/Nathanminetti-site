@@ -83,6 +83,10 @@ An optional one-paragraph artist statement.
 
 `homepageLead: true` makes that project the large image on the homepage. Set it on one project only.
 
+### Unlisted pages
+
+`/uncredited` is a one-page docuseries overview to share by link. It never appears in the navigation or sitemap, and it is always noindex, even after launch. Its copy lives in `content/pages/uncredited.mdx`; images go in `public/images/uncredited/`.
+
 ---
 
 ## Switches
