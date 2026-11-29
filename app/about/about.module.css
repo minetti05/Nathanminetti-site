@@ -59,11 +59,30 @@
   line-height: 1.6;
 }
 .partnersLabel {
-  display: block;
-  margin-bottom: 0.3rem;
   font-size: var(--fs-label);
   font-weight: 500;
   color: var(--olive-text);
+  margin-bottom: 0.15rem;
+}
+
+.partnersHeading {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+}
+
+.partnerGroups {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.partnerGroups dd {
+  margin: 0;
+}
+
+.partnersClosing {
+  margin-top: 0.9rem;
 }
 
 .personal {

@@ -16,7 +16,7 @@ type About = {
   description: string;
   headline: string;
   intro: string[];
-  partners?: { label: string; list: string };
+  partners?: { label: string; groups: { name: string; list: string }[]; closing?: string };
   personal?: { draft?: boolean; text: string; linkLabel?: string; href?: string; textAfter?: string };
   portrait?: { src: string; alt: string };
   timelineHeading: string;
@@ -76,10 +76,24 @@ export default function AboutPage() {
             </p>
           ))}
           {page.partners && (
-            <p className={a.partners}>
-              <span className={a.partnersLabel}>{page.partners.label}:</span>{" "}
-              <Text>{page.partners.list}</Text>
-            </p>
+            <div className={a.partners}>
+              <h2 className={a.partnersHeading}>{page.partners.label}</h2>
+              <dl className={a.partnerGroups}>
+                {page.partners.groups.map((g) => (
+                  <div key={g.name}>
+                    <dt className={a.partnersLabel}>{g.name}</dt>
+                    <dd>
+                      <Text>{g.list}</Text>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {page.partners.closing && (
+                <p className={a.partnersClosing}>
+                  <Text>{page.partners.closing}</Text>
+                </p>
+              )}
+            </div>
           )}
           {page.personal?.text && (
             <div className={a.personal}>
