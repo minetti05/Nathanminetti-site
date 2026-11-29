@@ -58,15 +58,64 @@ export async function POST(req: Request) {
     .map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`)
     .join("")}<p>${esc(message).replace(/\n/g, "<br>")}</p>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], reply_to: email, subject, text, html }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], reply_to: email, subject, text, html }),
+    });
+  } catch (e) {
+    console.error("Contact form: could not reach Resend", e);
+    return NextResponse.json({ ok: false, error: "resend-unreachable" }, { status: 502 });
+  }
 
   if (!res.ok) {
-    console.error("Contact form: Resend error", res.status, await res.text());
-    return NextResponse.json({ ok: false, error: "send-failed" }, { status: 502 });
+    const raw = await res.text();
+    console.error("Contact form: Resend error", res.status, raw);
+    // Resend's error name and message (e.g. "validation_error: You can only send testing emails
+    // to your own email address") contain no secrets, and make the failure diagnosable.
+    let detail: { name?: string; message?: string } = {};
+    try {
+      detail = JSON.parse(raw);
+    } catch {}
+    return NextResponse.json(
+      { ok: false, error: "send-failed", resendStatus: res.status, resendError: detail.name, resendMessage: detail.message },
+      { status: 502 },
+    );
   }
   return NextResponse.json({ ok: true });
+}
+
+/**
+ * Configuration check: open /api/contact in a browser. Shows whether the key is set and
+ * accepted by Resend, and which from/to addresses are used. Never shows the key itself.
+ */
+export async function GET() {
+  const key = process.env.RESEND_API_KEY;
+  let keyCheck = "not set";
+  if (key) {
+    // A sending-only key can't list domains: Resend answers "restricted_api_key", which still
+    // proves the key is valid. An invalid key gets a different error.
+    try {
+      const r = await fetch("https://api.resend.com/domains", { headers: { Authorization: `Bearer ${key}` } });
+      const j = (await r.json().catch(() => ({}))) as { name?: string; message?: string };
+      keyCheck =
+        r.ok || j.name === "restricted_api_key" ? "valid" : `rejected (${r.status} ${j.name ?? ""}: ${j.message ?? ""})`;
+    } catch {
+      keyCheck = "set, but Resend could not be reached to check it";
+    }
+  }
+  return NextResponse.json(
+    {
+      environment: process.env.VERCEL_ENV ?? "local",
+      resendApiKey: keyCheck,
+      keyLooksRight: key ? key.startsWith("re_") : false,
+      from: process.env.CONTACT_FROM || "Website <onboarding@resend.dev>",
+      to: process.env.CONTACT_TO || siteConfig.email,
+      contactToSet: !!process.env.CONTACT_TO,
+      contactFromSet: !!process.env.CONTACT_FROM,
+    },
+    { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
+  );
 }
