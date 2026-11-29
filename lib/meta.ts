@@ -5,9 +5,13 @@ import { siteConfig } from "@/site.config";
 export function pageMeta(
   title: string,
   description: string,
-  opts: { absolute?: boolean; image?: { url: string; alt: string } } = {},
+  opts: { absolute?: boolean; image?: { url: string; alt: string }; shareTitle?: string } = {},
 ): Metadata {
-  const full = opts.absolute ? title : `${title} · ${siteConfig.name}`;
+  const full = opts.shareTitle
+    ? `${opts.shareTitle} · ${siteConfig.name}`
+    : opts.absolute
+      ? title
+      : `${title} · ${siteConfig.name}`;
   return {
     title: opts.absolute ? { absolute: title } : title,
     description,
