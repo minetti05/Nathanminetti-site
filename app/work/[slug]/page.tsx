@@ -17,11 +17,18 @@ export function generateStaticParams() {
 
 const strip = (s?: string) => (s ?? "").replace(/\[[^\]]*\]/g, "").trim();
 
+/** "Client: Project", or "Client: Title" when a case has no project name. */
+const caseName = (c: { client: string; project?: string; title?: string }) =>
+  `${c.client}: ${c.project || c.title}`;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = getFeaturedWork().find((w) => w.slug === slug);
   if (!c) return {};
-  return pageMeta(`${c.client}: ${c.project}`, strip(c.dek));
+  const img = await caseImage(c);
+  return pageMeta(caseName(c), strip(c.dek), {
+    image: img ? { url: img.src, alt: c.image?.alt || `Image for ${caseName(c)}` } : undefined,
+  });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -98,7 +105,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <MediaPlayer
             platform={c.media.platform}
             id={c.media.id}
-            title={`${c.client}: ${c.project}`}
+            title={caseName(c)}
             poster={poster ? { src: poster.src, fit: poster.fit } : null}
             client={c.client}
           />

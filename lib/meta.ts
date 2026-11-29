@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
 
 /** Title + description for a page, repeated into its Open Graph and Twitter cards. */
-export function pageMeta(title: string, description: string, opts: { absolute?: boolean } = {}): Metadata {
+export function pageMeta(
+  title: string,
+  description: string,
+  opts: { absolute?: boolean; image?: { url: string; alt: string } } = {},
+): Metadata {
   const full = opts.absolute ? title : `${title} · ${siteConfig.name}`;
   return {
     title: opts.absolute ? { absolute: title } : title,
@@ -15,8 +19,16 @@ export function pageMeta(title: string, description: string, opts: { absolute?: 
       siteName: siteConfig.name,
       type: "website",
       locale: "en_US",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name}` }],
+      // Case pages share their own image (a video still or album art), described by its alt text.
+      images: opts.image
+        ? [{ url: opts.image.url, alt: opts.image.alt }]
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name}` }],
     },
-    twitter: { card: "summary_large_image", title: full, description, images: ["/twitter-image"] },
+    twitter: {
+      card: "summary_large_image",
+      title: full,
+      description,
+      images: opts.image ? [{ url: opts.image.url, alt: opts.image.alt }] : ["/twitter-image"],
+    },
   };
 }
