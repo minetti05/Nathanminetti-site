@@ -57,6 +57,8 @@ export type CaseStudy = {
   awards?: string[];
   whyItMattered?: { draft?: boolean; text: string };
   press?: { outlet: string; date?: string; url: string }[];
+  /** Fan posts and videos, listed under "In the press" with a "Fan response" label. */
+  fanResponse?: { label: string; url: string }[];
 };
 
 /** Sort key: the first four-digit year, so "2021–2022" sorts as 2021. */

@@ -152,6 +152,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </li>
               ))}
             </ul>
+            {c.fanResponse && c.fanResponse.length > 0 && (
+              <div className={styles.fan}>
+                <h3 className={styles.fanLabel}>Fan response</h3>
+                <ul className={styles.press}>
+                  {c.fanResponse.map((f) => (
+                    <li key={f.url}>
+                      <a href={f.url} className="link" target="_blank" rel="noopener noreferrer">
+                        <Text>{f.label}</Text>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </>
         )}
       </div>

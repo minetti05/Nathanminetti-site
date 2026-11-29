@@ -325,6 +325,17 @@
   gap: 0.5rem;
   font-size: var(--fs-lead);
 }
+.fan {
+  margin-top: 1.75rem;
+}
+.fanLabel {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+  margin-bottom: 0.5rem;
+}
+
 .pressDate {
   margin-left: 0.75rem;
   font-size: var(--fs-small);
