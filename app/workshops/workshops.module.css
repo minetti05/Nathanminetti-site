@@ -1,9 +1,16 @@
 /* ---------- How the workshops work ---------- */
 
+.howLead {
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 2rem;
+}
+
 .how {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--col-gap);
   row-gap: 1.5rem;
 }
@@ -11,6 +18,19 @@
   margin: 0;
   font-size: var(--fs-lead);
   line-height: 1.45;
+}
+.howDetail {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--olive-text);
+}
+
+@media (max-width: 64rem) {
+  .how {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Shared workshop body ---------- */

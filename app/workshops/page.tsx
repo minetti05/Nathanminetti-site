@@ -24,7 +24,8 @@ type Workshops = {
   headline: string;
   intro: string;
   howHeading: string;
-  how: { label: string; value: string }[];
+  howLead?: string;
+  how: { label: string; value: string; detail?: string }[];
   labels: { problem: string; attend: string; method: string; deliverables: string; outcome: string; proof?: string };
   workshops: Workshop[];
   agenda?: {
@@ -124,12 +125,22 @@ export default function WorkshopsPage() {
             {page.howHeading}
           </h2>
         </header>
+        {page.howLead && (
+          <p className={w.howLead}>
+            <Text>{page.howLead}</Text>
+          </p>
+        )}
         <dl className={w.how}>
           {page.how.map((h) => (
             <div key={h.label}>
               <dt className={s.label}>{h.label}</dt>
               <dd>
                 <Text>{h.value}</Text>
+                {h.detail && (
+                  <span className={w.howDetail}>
+                    <Text>{h.detail}</Text>
+                  </span>
+                )}
               </dd>
             </div>
           ))}

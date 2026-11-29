@@ -104,14 +104,14 @@ export default function AdvisoryPage() {
                 <span className={a.num} aria-hidden="true">
                   {i + 1}
                 </span>
-                <h4 className={a.challengeTitle}>
-                  <Text>{c.title}</Text>
-                </h4>
                 {c.audience && (
                   <p className={a.challengeAudience}>
                     <Text>{c.audience}</Text>
                   </p>
                 )}
+                <h4 className={a.challengeTitle}>
+                  <Text>{c.title}</Text>
+                </h4>
                 {c.draft && (
                   <p className={a.challengeDraft}>
                     <DraftTag />

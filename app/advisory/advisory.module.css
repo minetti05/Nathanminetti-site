@@ -76,9 +76,11 @@
   max-width: 12em;
 }
 
+/* Eyebrow above the title, e.g. "For platforms, properties and creators" */
 .challengeAudience {
-  margin-top: 1rem;
-  font-size: var(--fs-small);
+  margin-bottom: 0.75rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
   color: var(--olive-text);
 }
 
