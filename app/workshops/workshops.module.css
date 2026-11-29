@@ -45,6 +45,15 @@
   padding-top: 1.25rem;
   border-top: 1px solid var(--ink);
 }
+.proof {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+}
+.proofLabel {
+  color: var(--olive-text);
+  font-weight: 500;
+}
+
 .outcomeText {
   font-size: var(--fs-lead);
   font-weight: 500;

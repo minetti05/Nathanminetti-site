@@ -8,6 +8,8 @@ import a from "./advisory.module.css";
 
 type Challenge = {
   title: string;
+  /** Small line under the title naming who the challenge is for. */
+  audience?: string;
   draft?: boolean;
   situation: string;
   bring: string;
@@ -36,7 +38,7 @@ type Advisory = {
     weeks: { label: string; stage: string; what: string; output: string }[];
   };
   engagementsHeading: string;
-  engagements: { name: string; what: string; goodFor: string }[];
+  engagements: { name: string; id?: string; what: string; goodFor: string }[];
   goodForLabel: string;
   whoHeading: string;
   who: string;
@@ -97,7 +99,7 @@ export default function AdvisoryPage() {
               {g.heading && <h3 className={a.groupHeading}>{g.heading}</h3>}
               <ol className={a.challenges} start={g.start + 1}>
                 {groupItems.map(({ c, i }) => (
-            <li key={c.title} className={i < 2 ? `${a.challenge} ${a.challengeLead}` : a.challenge}>
+            <li key={c.title} className={i < groups[0].count ? `${a.challenge} ${a.challengeLead}` : a.challenge}>
               <div className={a.challengeHead}>
                 <span className={a.num} aria-hidden="true">
                   {i + 1}
@@ -105,6 +107,11 @@ export default function AdvisoryPage() {
                 <h4 className={a.challengeTitle}>
                   <Text>{c.title}</Text>
                 </h4>
+                {c.audience && (
+                  <p className={a.challengeAudience}>
+                    <Text>{c.audience}</Text>
+                  </p>
+                )}
                 {c.draft && (
                   <p className={a.challengeDraft}>
                     <DraftTag />
@@ -197,7 +204,7 @@ export default function AdvisoryPage() {
         </header>
         <ul className={a.engagements}>
           {page.engagements.map((e) => (
-            <li key={e.name} className={a.engagement}>
+            <li key={e.name} id={e.id} className={a.engagement}>
               <h3 className={a.engagementName}>
                 <Text>{e.name}</Text>
               </h3>

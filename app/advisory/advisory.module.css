@@ -76,6 +76,16 @@
   max-width: 12em;
 }
 
+.challengeAudience {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: var(--olive-text);
+}
+
+.engagement[id] {
+  scroll-margin-top: 6rem;
+}
+
 .challengeDraft {
   margin-top: 1rem;
 }
@@ -111,7 +121,7 @@
   font-weight: 500;
 }
 
-/* The first two challenges carry a little more weight: larger title and lead line */
+/* The first group of challenges carries a little more weight: larger title and lead line */
 .challengeLead .challengeTitle {
   font-size: var(--fs-h1);
   line-height: 1.02;
@@ -163,7 +173,7 @@
 
 .engagements {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--col-gap);
   row-gap: 2.5rem;
 }

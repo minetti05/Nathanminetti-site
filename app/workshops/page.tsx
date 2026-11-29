@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { ClosingCta, DraftTag, PageIntro, Steps, pageStyles as s, type Step } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
-import { getPage } from "@/lib/content";
+import Link from "next/link";
+import { getAllWork, getPage } from "@/lib/content";
 import w from "./workshops.module.css";
 
 type Workshop = {
@@ -13,6 +14,7 @@ type Workshop = {
   method: string;
   deliverables: string[];
   outcome: string;
+  proof?: { work: string; label?: string }[];
 };
 
 type Workshops = {
@@ -23,7 +25,7 @@ type Workshops = {
   intro: string;
   howHeading: string;
   how: { label: string; value: string }[];
-  labels: { problem: string; attend: string; method: string; deliverables: string; outcome: string };
+  labels: { problem: string; attend: string; method: string; deliverables: string; outcome: string; proof?: string };
   workshops: Workshop[];
   agenda?: {
     heading: string;
@@ -43,6 +45,10 @@ type Workshops = {
 
 const page = getPage<Workshops>("workshops");
 const L = page.labels;
+
+// Featured cases have their own page; others link to their entry on the Work index.
+const work = getAllWork();
+const proofHref = (slug: string) => (work.find((c) => c.slug === slug)?.featured ? `/work/${slug}` : `/work#${slug}`);
 
 export const metadata: Metadata = pageMeta(page.title, page.description);
 
@@ -86,6 +92,20 @@ function WorkshopBody({ ws }: { ws: Workshop }) {
           <Text>{ws.outcome}</Text>
         </p>
       </div>
+      {ws.proof && ws.proof.length > 0 && (
+        // Compact text links to the case studies, as on Advisory
+        <p className={w.proof}>
+          <span className={w.proofLabel}>{L.proof ?? "Proof"}:</span>{" "}
+          {ws.proof.map((p, k) => (
+            <span key={p.work}>
+              {k > 0 && <span aria-hidden="true"> · </span>}
+              <Link href={proofHref(p.work)} className="link">
+                {p.label ?? p.work}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }

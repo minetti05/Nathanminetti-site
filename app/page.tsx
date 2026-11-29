@@ -22,6 +22,7 @@ type HomeContent = {
       body?: string;
       linkLabel: string;
       href: string;
+      extraLink?: { label: string; href: string };
       requires?: "brandsAndCulture";
     }[];
   };
@@ -179,6 +180,14 @@ export default function HomePage() {
                   {s.body && (
                     <p className={styles.serviceBody}>
                       <Text>{s.body}</Text>
+                    </p>
+                  )}
+                  {s.extraLink && (
+                    // Sits above the card's stretched link so it can be clicked on its own
+                    <p className={styles.serviceExtra}>
+                      <Link href={s.extraLink.href} className="link">
+                        <Text>{s.extraLink.label}</Text>
+                      </Link>
                     </p>
                   )}
                   <span className={styles.serviceLink} aria-hidden="true">
