@@ -375,6 +375,11 @@
    "type": "original",
    "url": "https://i.scdn.co/image/ab67616d0000b27398f72327b6aba4691ef73d20",
    "dest": "public/images/work/mastercard-priceless-album-640.jpg"
+  },
+  {
+   "type": "youtube",
+   "id": "34TRlArtUEs",
+   "dest": "public/images/work/visa-global-partnerships.jpg"
   }
  ]
 }

@@ -32,17 +32,23 @@ async function Entry({ c, priority }: { c: CaseStudy; priority: boolean }) {
       <div className={styles.entryText}>
         <p className={styles.entryClient}>
           <Text>{c.client}</Text>
-          <span aria-hidden="true"> · </span>
-          <Text>{c.project}</Text>
+          {c.project && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <Text>{c.project}</Text>
+            </>
+          )}
         </p>
         <h2 className={styles.entryTitle}>
           <Link href={`/work/${c.slug}`} className="stretched">
             <Text>{c.title}</Text>
           </Link>
         </h2>
-        <p className={styles.entryDek}>
-          <Text>{c.dek}</Text>
-        </p>
+        {(c.cardDek ?? c.dek) && (
+          <p className={styles.entryDek}>
+            <Text>{c.cardDek ?? c.dek}</Text>
+          </p>
+        )}
         <p className={styles.entryMeta}>
           <Text>{c.agency}</Text>
         </p>

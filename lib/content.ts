@@ -25,6 +25,8 @@ export type Media = {
   platform: "youtube" | "vimeo" | "spotify";
   id: string;
   confirmed?: boolean;
+  /** Shown in the video frame until an id is added. */
+  placeholder?: string;
   /** Link text on the Work index, e.g. "Watch Vet Tech Week". Defaults to "Watch". */
   label?: string;
 };
@@ -36,6 +38,12 @@ export type CaseStudy = {
   project: string;
   title?: string;
   dek?: string;
+  /** Overrides the dek on homepage and Work index cards ("" shows none). */
+  cardDek?: string;
+  /** Pinned cases come first on the Work index, ahead of the newest-first order. */
+  pinned?: boolean;
+  /** Small closing note on the case page, e.g. "Some details are confidential." */
+  note?: string;
   summary?: string;
   year: string;
   agency: string;
@@ -55,7 +63,9 @@ export type CaseStudy = {
 const yearKey = (y: string) => Number((y.match(/\d{4}/) ?? ["0"])[0]);
 
 export function getAllWork(): CaseStudy[] {
-  return readDir<CaseStudy>("work").sort((a, b) => yearKey(b.year) - yearKey(a.year));
+  return readDir<CaseStudy>("work").sort(
+    (a, b) => Number(!!b.pinned) - Number(!!a.pinned) || yearKey(b.year) - yearKey(a.year),
+  );
 }
 
 export function getFeaturedWork(): CaseStudy[] {

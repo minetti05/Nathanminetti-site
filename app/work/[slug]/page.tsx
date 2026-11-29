@@ -56,12 +56,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Text>{c.client}</Text>
             </dd>
           </div>
-          <div>
-            <dt>Project</dt>
-            <dd>
-              <Text>{c.project}</Text>
-            </dd>
-          </div>
+          {c.project && (
+            <div>
+              <dt>Project</dt>
+              <dd>
+                <Text>{c.project}</Text>
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Year</dt>
             <dd>
@@ -82,6 +84,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </dl>
       </header>
+
+      {!c.media?.id && c.media?.placeholder && (
+        <div className={`wrap ${styles.caseMedia}`}>
+          <div className={styles.mediaPending}>
+            <Text>{c.media.placeholder}</Text>
+          </div>
+        </div>
+      )}
 
       {c.media?.id && (
         <div className={`wrap ${styles.caseMedia}`}>
@@ -108,6 +118,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </p>
             </div>
           </>
+        )}
+
+        {c.note && (
+          <p className={styles.caseNote}>
+            <Text>{c.note}</Text>
+          </p>
         )}
 
         {c.press && c.press.length > 0 && (

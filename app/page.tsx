@@ -47,17 +47,23 @@ async function WorkEntry({ c, lead = false }: { c: CaseStudy; lead?: boolean }) 
       <div className={styles.workText}>
         <p className={styles.workClient}>
           <Text>{c.client}</Text>
-          <span aria-hidden="true"> · </span>
-          <Text>{c.project}</Text>
+          {c.project && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <Text>{c.project}</Text>
+            </>
+          )}
         </p>
         <h3 className={styles.workTitle}>
           <Link href={`/work/${c.slug}`} className="stretched">
             <Text>{c.title}</Text>
           </Link>
         </h3>
-        <p className={styles.workDek}>
-          <Text>{c.dek}</Text>
-        </p>
+        {(c.cardDek ?? c.dek) && (
+          <p className={styles.workDek}>
+            <Text>{c.cardDek ?? c.dek}</Text>
+          </p>
+        )}
         <p className={styles.workMeta}>
           <Text>{c.year}</Text>
           <span aria-hidden="true"> · </span>
@@ -103,7 +109,7 @@ export default function HomePage() {
   const services = whatIDo.items.filter(
     (item) => !item.requires || siteConfig[item.requires].enabled,
   );
-  const [leadCase, ...otherCases] = getFeaturedWork().slice(0, 6);
+  const [leadCase, ...otherCases] = getFeaturedWork().slice(0, 7);
   const projects = siteConfig.photography.enabled
     ? getPhotoProjects().filter((p) => p.images.length > 0)
     : [];
