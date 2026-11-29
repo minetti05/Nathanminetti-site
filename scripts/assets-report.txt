@@ -72,6 +72,7 @@ exists  public/images/work/etrade-market-visualizer.jpg
 exists  public/images/work/zoetis-petcare.jpg
 exists  public/images/work/amtrak-get-carried-away.jpg
 exists  public/images/work/mastercard-priceless-album.jpg
-ok      public/images/work/mastercard-priceless-album-640.jpg  130491 bytes  from https://i.scdn.co/image/ab67616d0000b27398f72327b6aba4691ef73d20
+exists  public/images/work/mastercard-priceless-album-640.jpg
+ok      public/images/work/visa-global-partnerships.jpg  80091 bytes  from https://i.ytimg.com/vi/34TRlArtUEs/maxresdefault.jpg
 
 failures: 0
