@@ -193,4 +193,19 @@
   .pair .page {
     flex-basis: auto;
   }
+  /* Viewer on phones: arrows move below the photo, clear of its edges (swiping also works) */
+  .stage {
+    padding: 4.5rem 0.75rem 5.5rem;
+  }
+  .arrow {
+    top: auto;
+    bottom: 1.25rem;
+    transform: none;
+  }
+  .prev {
+    left: calc(50% - 4rem);
+  }
+  .nextArrow {
+    right: calc(50% - 4rem);
+  }
 }
