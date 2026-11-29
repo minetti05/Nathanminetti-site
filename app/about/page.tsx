@@ -16,6 +16,7 @@ type About = {
   description: string;
   headline: string;
   intro: string[];
+  partners?: { label: string; list: string };
   personal?: { draft?: boolean; text: string; linkLabel?: string; href?: string; textAfter?: string };
   portrait?: { src: string; alt: string };
   timelineHeading: string;
@@ -74,6 +75,12 @@ export default function AboutPage() {
               <Text>{para}</Text>
             </p>
           ))}
+          {page.partners && (
+            <p className={a.partners}>
+              <span className={a.partnersLabel}>{page.partners.label}:</span>{" "}
+              <Text>{page.partners.list}</Text>
+            </p>
+          )}
           {page.personal?.text && (
             <div className={a.personal}>
               <DraftTag show={!!page.personal.draft} />

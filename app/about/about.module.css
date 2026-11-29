@@ -50,6 +50,22 @@
   max-width: 34em;
 }
 
+/* Partners: a label and a plain-text list, no logos */
+.partners {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.partnersLabel {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+}
+
 .personal {
   margin-top: 2rem;
   padding-top: 1.25rem;
