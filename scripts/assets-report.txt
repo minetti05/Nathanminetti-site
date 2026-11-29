@@ -74,27 +74,27 @@ exists  public/images/work/amtrak-get-carried-away.jpg
 exists  public/images/work/mastercard-priceless-album.jpg
 exists  public/images/work/mastercard-priceless-album-640.jpg
 exists  public/images/work/visa-global-partnerships.jpg
-ok      assets-inbox/acc/01_Dan_Header.jpg  955335 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/01_Dan_Header.jpg
+ok      assets-inbox/acc/01_Dan_Header.jpg  955335 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/01_Dan_Header.jpg?format=original
 ok      assets-inbox/acc/04_Malik.jpg  18065003 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/04_Malik.jpg
-ok      assets-inbox/acc/02_Pony_Poster.jpg  8501093 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/02_Pony_Poster.jpg
-ok      assets-inbox/acc/Flat_Ad_Nysha_02.png  1682937 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Flat_Ad_Nysha_02.png
-ok      assets-inbox/acc/01_Benji_Poster_lowres.jpg  5349783 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/01_Benji_Poster_lowres.jpg
-ok      assets-inbox/acc/03_Henry.jpg  1251537 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/03_Henry.jpg
-ok      assets-inbox/acc/Times_Billboard_02.jpg  16808244 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_02.jpg
-ok      assets-inbox/acc/Times_Billboard_04Artboard-1.jpg  262653 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_04Artboard-1.jpg
-ok      assets-inbox/acc/Times_Billboard_03.jpg  1827726 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_03.jpg
-ok      assets-inbox/acc/Text_Mock_01.jpg  345457 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Text_Mock_01.jpg
-ok      assets-inbox/acc/07_DisplayAd_Spotify_Pony_lowres.jpg  557654 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/07_DisplayAd_Spotify_Pony_lowres.jpg
-ok      assets-inbox/acc/Doggie_Bags.jpg  2435447 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Doggie_Bags.jpg
-ok      assets-inbox/acc/05_LinkLift_Maribel.jpg  725732 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/05_LinkLift_Maribel.jpg
-ok      assets-inbox/acc/AdsforPets_Nysha_02.jpg  3772080 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Nysha_02.jpg
-ok      assets-inbox/acc/AdsforPets_Tink_02.jpg  4138525 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Tink_02.jpg
-ok      assets-inbox/acc/AdsforPets_Maribel_02.jpg  1043102 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Maribel_02.jpg
-ok      assets-inbox/acc/AdsforPets_Benji_flat.jpg  1686661 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Benji_flat.jpg
-ok      assets-inbox/acc/Tweet-Mockup.jpg  328283 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Tweet-Mockup.jpg
-ok      assets-inbox/acc/Intersection_Link_TinkArtboard-2.jpg  353513 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_TinkArtboard-2.jpg
-ok      assets-inbox/acc/Intersection_Link_PonyArtboard-2.jpg  310506 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_PonyArtboard-2.jpg
-ok      assets-inbox/acc/Intersection_Link_Malik_02Artboard-2.jpg  260044 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_Malik_02Artboard-2.jpg
-ok      assets-inbox/acc/aweacds.jpg  448425 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/aweacds.jpg
+ok      assets-inbox/acc/02_Pony_Poster.jpg  8501093 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/02_Pony_Poster.jpg?format=original
+ok      assets-inbox/acc/Flat_Ad_Nysha_02.png  1682937 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Flat_Ad_Nysha_02.png?format=original
+ok      assets-inbox/acc/01_Benji_Poster_lowres.jpg  5349783 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/01_Benji_Poster_lowres.jpg?format=original
+ok      assets-inbox/acc/03_Henry.jpg  1251537 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/03_Henry.jpg?format=original
+ok      assets-inbox/acc/Times_Billboard_02.jpg  16808244 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_02.jpg?format=original
+ok      assets-inbox/acc/Times_Billboard_04Artboard-1.jpg  262653 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_04Artboard-1.jpg?format=original
+ok      assets-inbox/acc/Times_Billboard_03.jpg  1827726 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Times_Billboard_03.jpg?format=original
+ok      assets-inbox/acc/Text_Mock_01.jpg  345457 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Text_Mock_01.jpg?format=original
+ok      assets-inbox/acc/07_DisplayAd_Spotify_Pony_lowres.jpg  557654 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/07_DisplayAd_Spotify_Pony_lowres.jpg?format=original
+ok      assets-inbox/acc/Doggie_Bags.jpg  2435447 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Doggie_Bags.jpg?format=original
+ok      assets-inbox/acc/05_LinkLift_Maribel.jpg  725732 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/05_LinkLift_Maribel.jpg?format=original
+ok      assets-inbox/acc/AdsforPets_Nysha_02.jpg  3772080 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Nysha_02.jpg?format=original
+ok      assets-inbox/acc/AdsforPets_Tink_02.jpg  4138525 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Tink_02.jpg?format=original
+ok      assets-inbox/acc/AdsforPets_Maribel_02.jpg  1043102 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Maribel_02.jpg?format=original
+ok      assets-inbox/acc/AdsforPets_Benji_flat.jpg  1686661 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/AdsforPets_Benji_flat.jpg?format=original
+ok      assets-inbox/acc/Tweet-Mockup.jpg  328283 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Tweet-Mockup.jpg?format=original
+ok      assets-inbox/acc/Intersection_Link_TinkArtboard-2.jpg  353513 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_TinkArtboard-2.jpg?format=original
+ok      assets-inbox/acc/Intersection_Link_PonyArtboard-2.jpg  310506 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_PonyArtboard-2.jpg?format=original
+ok      assets-inbox/acc/Intersection_Link_Malik_02Artboard-2.jpg  260044 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/Intersection_Link_Malik_02Artboard-2.jpg?format=original
+ok      assets-inbox/acc/aweacds.jpg  448425 bytes  from https://caitlinworkman.com/wp-content/uploads/2016/01/aweacds.jpg?format=original
 
 failures: 0
