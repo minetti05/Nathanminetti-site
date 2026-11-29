@@ -1,0 +1,196 @@
+/* ---------- Preview bar (hidden comparison page only) ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: var(--fs-small);
+  color: var(--olive-text);
+  border-bottom: 1px solid var(--rule);
+}
+.barNav {
+  display: flex;
+  gap: 1.5rem;
+}
+.barNav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- Shared: the cover ---------- */
+.cover {
+  margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 0;
+}
+.coverImg {
+  height: auto; /* width set inline from the photo's proportions */
+  display: block;
+}
+
+/* ---------- Option A: contact sheet ---------- */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem) var(--col-gap);
+  align-items: start;
+  padding-top: clamp(2rem, 1rem + 3vw, 4rem);
+  border-top: 1px solid var(--ink);
+}
+.sheetBtn {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  text-align: left;
+}
+.sheetImg {
+  width: 100%;
+  height: auto; /* whole photo, frame included */
+  transition: opacity var(--t-fast) var(--ease);
+}
+.sheetBtn:hover .sheetImg {
+  opacity: 0.85;
+}
+.sheetBtn:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+.sheetNum {
+  font-size: var(--fs-label);
+  color: var(--olive-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-screen viewer */
+.viewer {
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #111;
+  color: #f4f3ef;
+}
+.viewer::backdrop {
+  background: #111;
+}
+.viewerTop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1rem, 0.5rem + 2vw, 2rem);
+  z-index: 2;
+}
+.counter {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.close {
+  font-size: 2rem;
+  line-height: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.stage {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem clamp(0.5rem, 0.25rem + 5vw, 6rem);
+}
+.stageImg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  z-index: 2;
+}
+.prev {
+  left: clamp(0.25rem, 0.1rem + 1vw, 1.5rem);
+}
+.nextArrow {
+  right: clamp(0.25rem, 0.1rem + 1vw, 1.5rem);
+}
+.close:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid #f4f3ef;
+  outline-offset: 2px;
+}
+
+/* ---------- Option B: photobook spreads ---------- */
+.book {
+  display: grid;
+  gap: clamp(4rem, 2rem + 7vw, 9rem);
+  padding-top: clamp(2rem, 1rem + 3vw, 4rem);
+  border-top: 1px solid var(--ink);
+}
+.single {
+  display: flex;
+  justify-content: center;
+}
+.pair {
+  display: flex;
+  gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  align-items: flex-end;
+}
+.pair .page {
+  flex-basis: 0;
+  min-width: 0;
+}
+.page {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.pageImg {
+  width: 100%;
+  height: auto; /* whole photo, frame included */
+}
+.pageNum {
+  font-size: var(--fs-label);
+  color: var(--olive-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* On phones a pair stacks, closer together than the gap between spreads */
+  .pair {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .pair .page {
+    flex-basis: auto;
+  }
+}
