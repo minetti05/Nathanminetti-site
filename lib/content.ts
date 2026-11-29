@@ -57,6 +57,8 @@ export type CaseStudy = {
   awards?: string[];
   whyItMattered?: { draft?: boolean; text: string };
   press?: { outlet: string; date?: string; url: string }[];
+  /** A short quote from the press, shown above the press links. */
+  pressQuote?: { text: string; source: string };
   /** Fan posts and videos, listed under "In the press" with a "Fan response" label. */
   fanResponse?: { label: string; url: string }[];
   /** Full-width image at the top of the case page in place of the video; the video then goes where the body has <CampaignVideo />. */

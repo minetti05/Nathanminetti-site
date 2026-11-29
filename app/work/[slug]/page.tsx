@@ -168,6 +168,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {c.press && c.press.length > 0 && (
           <>
             <h2>In the press</h2>
+            {c.pressQuote && (
+              <figure className={styles.pressQuote}>
+                <blockquote>
+                  <p>
+                    “<Text>{c.pressQuote.text}</Text>”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <span aria-hidden="true">— </span>
+                  <Text>{c.pressQuote.source}</Text>
+                </figcaption>
+              </figure>
+            )}
             <ul className={styles.press}>
               {c.press.map((p) => (
                 <li key={p.url}>
