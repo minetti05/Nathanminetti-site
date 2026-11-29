@@ -8,6 +8,7 @@ import a from "./advisory.module.css";
 
 type Challenge = {
   title: string;
+  draft?: boolean;
   situation: string;
   bring: string;
   produces: string;
@@ -104,6 +105,11 @@ export default function AdvisoryPage() {
                 <h4 className={a.challengeTitle}>
                   <Text>{c.title}</Text>
                 </h4>
+                {c.draft && (
+                  <p className={a.challengeDraft}>
+                    <DraftTag />
+                  </p>
+                )}
               </div>
               <div className={a.challengeBody}>
                 <dl className={a.facts}>

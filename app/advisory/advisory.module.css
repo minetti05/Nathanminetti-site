@@ -76,6 +76,13 @@
   max-width: 12em;
 }
 
+.challengeDraft {
+  margin-top: 1rem;
+}
+.challengeDraft :global(.ph) {
+  font-size: var(--fs-label);
+}
+
 .challengeBody {
   grid-column: 7 / span 6;
 }
