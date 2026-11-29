@@ -41,6 +41,13 @@ const components = {
   ),
 };
 
-export function Mdx({ source }: { source: string }) {
-  return <MDXRemote source={source} components={components} />;
+export function Mdx({
+  source,
+  extra,
+}: {
+  source: string;
+  /** Page-specific components, e.g. a case's <Gallery />. */
+  extra?: Record<string, (props: Record<string, unknown>) => ReactNode>;
+}) {
+  return <MDXRemote source={source} components={{ ...components, ...extra }} />;
 }

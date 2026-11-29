@@ -1,0 +1,58 @@
+/* Sits in the case body grid, wider than the text column. */
+.gallery {
+  grid-column: 1 / span 10 !important;
+  margin: clamp(2.5rem, 1.5rem + 2.5vw, 4rem) 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+.item {
+  aspect-ratio: 4 / 3;
+  background: var(--light-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lead {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
+
+/* Each image shown whole inside its frame. */
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lead .img {
+  height: auto;
+}
+
+.credit {
+  margin-top: 1rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+}
+
+@media (max-width: 48rem) {
+  .gallery {
+    grid-column: 1 / -1 !important;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item {
+    aspect-ratio: auto;
+    background: none;
+  }
+  .img {
+    height: auto;
+  }
+}

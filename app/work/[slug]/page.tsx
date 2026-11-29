@@ -6,7 +6,9 @@ import { MediaPlayer } from "@/components/MediaPlayer";
 import { DraftTag } from "@/components/PageBlocks";
 import { Mdx } from "@/components/Mdx";
 import { Text } from "@/components/Text";
-import { caseImage, getFeaturedWork } from "@/lib/content";
+import { cardImage, caseImage, galleryImages, getFeaturedWork, heroImage } from "@/lib/content";
+import { Photo } from "@/components/Photo";
+import { CaseGallery } from "@/components/CaseGallery";
 import styles from "../work.module.css";
 
 // One page per featured case study. "More work" entries are short entries on /work.
@@ -25,9 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = getFeaturedWork().find((w) => w.slug === slug);
   if (!c) return {};
-  const img = await caseImage(c);
+  // The share image matches the card image (a video still, album art or a chosen campaign image).
+  const img = await cardImage(c);
   return pageMeta(caseName(c), strip(c.dek), {
-    image: img ? { url: img.src, alt: c.image?.alt || `Image for ${caseName(c)}` } : undefined,
+    image: img ? { url: img.src, alt: img.alt || `Image for ${caseName(c)}` } : undefined,
   });
 }
 
@@ -39,6 +42,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const c = featured[i];
   const next = featured[(i + 1) % featured.length];
   const poster = await caseImage(c);
+  const hero = heroImage(c);
+  const player = c.media?.id ? (
+    <MediaPlayer
+      platform={c.media.platform}
+      id={c.media.id}
+      title={caseName(c)}
+      poster={poster ? { src: poster.src, fit: poster.fit } : null}
+      client={c.client}
+    />
+  ) : null;
 
   return (
     <article>
@@ -100,20 +113,37 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
       )}
 
-      {c.media?.id && (
+      {/* A hero image replaces the video at the top; the video moves into the body. */}
+      {hero ? (
         <div className={`wrap ${styles.caseMedia}`}>
-          <MediaPlayer
-            platform={c.media.platform}
-            id={c.media.id}
-            title={caseName(c)}
-            poster={poster ? { src: poster.src, fit: poster.fit } : null}
-            client={c.client}
+          <Photo
+            src={hero.src}
+            alt={hero.alt}
+            width={hero.width}
+            height={hero.height}
+            sizes="100vw"
+            priority
+            className={styles.heroImg}
           />
         </div>
+      ) : (
+        player && <div className={`wrap ${styles.caseMedia}`}>{player}</div>
       )}
 
       <div className={`wrap ${styles.caseBody}`}>
-        <Mdx source={c.body} />
+        <Mdx
+          source={c.body}
+          extra={{
+            Gallery: () => <CaseGallery images={galleryImages(c)} credit={c.gallery?.credit} />,
+            CampaignVideo: () =>
+              hero && player ? (
+                <section className={styles.bodyVideo} aria-label="Campaign video">
+                  <p className={styles.bodyVideoLabel}>Campaign video</p>
+                  {player}
+                </section>
+              ) : null,
+          }}
+        />
 
         {c.whyItMattered?.text && (
           <>

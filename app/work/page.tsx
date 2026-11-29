@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
-import { caseImage, getAllWork, type CaseStudy } from "@/lib/content";
+import { cardImage, getAllWork, type CaseStudy } from "@/lib/content";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = pageMeta(
@@ -21,7 +21,7 @@ const watchUrl = (c: CaseStudy, id?: string) => {
 };
 
 async function Entry({ c, priority }: { c: CaseStudy; priority: boolean }) {
-  const img = await caseImage(c);
+  const img = await cardImage(c);
   return (
     <li className={`${styles.entry} ${styles.entryLink}`}>
       <p className={styles.entryYear}>{c.year}</p>

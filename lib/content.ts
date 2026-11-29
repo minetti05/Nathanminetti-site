@@ -59,6 +59,12 @@ export type CaseStudy = {
   press?: { outlet: string; date?: string; url: string }[];
   /** Fan posts and videos, listed under "In the press" with a "Fan response" label. */
   fanResponse?: { label: string; url: string }[];
+  /** Full-width image at the top of the case page in place of the video; the video then goes where the body has <CampaignVideo />. */
+  hero?: { src: string; alt: string };
+  /** Image for homepage and Work index cards, when it should differ from the video still. */
+  cardImage?: { src: string; alt: string };
+  /** Campaign images shown where the body has <Gallery />, with an optional credit line. */
+  gallery?: { credit?: string; items: { src: string; alt: string }[] };
 };
 
 /** Sort key: the first four-digit year, so "2021–2022" sorts as 2021. */
@@ -129,6 +135,35 @@ export async function caseImage(c: CaseStudy): Promise<CaseImage | null> {
     return t ? { src: t, alt, fit: "contain" } : null;
   }
   return null;
+}
+
+/** The card image: cardImage if set, otherwise the case's main still. */
+export async function cardImage(c: CaseStudy): Promise<CaseImage | null> {
+  if (c.cardImage?.src && fs.existsSync(path.join(process.cwd(), "public", c.cardImage.src))) {
+    return { src: c.cardImage.src, alt: c.cardImage.alt, fit: "cover" };
+  }
+  return caseImage(c);
+}
+
+export type GalleryImage = { src: string; alt: string; width: number; height: number };
+
+/** The hero image with its pixel size, if the case has one and the file exists. */
+export function heroImage(c: CaseStudy): GalleryImage | null {
+  if (!c.hero?.src) return null;
+  const file = path.join(process.cwd(), "public", c.hero.src);
+  if (!fs.existsSync(file)) return null;
+  const { width, height } = imageSize(fs.readFileSync(file));
+  return width && height ? { ...c.hero, width, height } : null;
+}
+
+/** Gallery images with their pixel sizes, skipping any file not yet in /public. */
+export function galleryImages(c: CaseStudy): GalleryImage[] {
+  return (c.gallery?.items ?? []).flatMap((g) => {
+    const file = path.join(process.cwd(), "public", g.src);
+    if (!fs.existsSync(file)) return [];
+    const { width, height } = imageSize(fs.readFileSync(file));
+    return width && height ? [{ ...g, width, height }] : [];
+  });
 }
 
 /* ---------- Photography ---------- */

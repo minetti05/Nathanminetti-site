@@ -231,6 +231,30 @@
 .caseMedia {
   margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
 }
+/* Hero image: full width, whole image, never cropped */
+.heroImg {
+  width: 100%;
+  height: auto;
+}
+
+/* The video, when a hero image takes the top slot (sits in the body grid) */
+.bodyVideo {
+  grid-column: 1 / span 10 !important;
+  margin-top: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+.bodyVideoLabel {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 48rem) {
+  .bodyVideo {
+    grid-column: 1 / -1 !important;
+  }
+}
 
 /*
  * Body: MDX headings sit in a left rail, text in a reading column.
@@ -287,6 +311,10 @@
 }
 .caseBody > ul li:first-child {
   padding-top: 0;
+}
+/* A list introduced by a sentence (e.g. ACC's Approach) */
+.caseBody > p + ul {
+  margin-top: 1.25rem;
 }
 .caseBody > ul li:last-child {
   border-bottom: 0;

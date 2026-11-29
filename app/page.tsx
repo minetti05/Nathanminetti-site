@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
-import { caseImage, getFeaturedWork, getPage, getPhotoProjects, type CaseStudy } from "@/lib/content";
+import { cardImage, getFeaturedWork, getPage, getPhotoProjects, type CaseStudy } from "@/lib/content";
 import { siteConfig } from "@/site.config";
 import styles from "./home.module.css";
 
@@ -37,7 +37,7 @@ const home = getPage<HomeContent>("home");
 export const metadata: Metadata = pageMeta(home.title, home.description, { absolute: true });
 
 async function WorkEntry({ c, lead = false }: { c: CaseStudy; lead?: boolean }) {
-  const img = await caseImage(c);
+  const img = await cardImage(c);
   return (
     <article className={`${lead ? styles.workLead : styles.workItem} ${styles.workCard}`}>
       <div className={styles.workMedia}>
