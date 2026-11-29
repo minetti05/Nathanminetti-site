@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const img = await cardImage(c);
   return pageMeta(caseName(c), strip(c.dek), {
     image: img ? { url: img.src, alt: img.alt || `Image for ${caseName(c)}` } : undefined,
-    // Link previews lead with the case title, e.g. "Every shelter pet is a New Yorker".
+    // Link previews lead with the case title, e.g. "Every shelter animal is a New Yorker".
     shareTitle: c.title,
   });
 }
