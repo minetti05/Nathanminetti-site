@@ -349,16 +349,11 @@
   {
    "type": "youtube",
    "id": "o4l6UC52Bac",
-   "dest": "public/images/work/samsung-com.jpg"
-  },
-  {
-   "type": "youtube",
-   "id": "hwoP2Rq0amg",
    "dest": "public/images/work/etrade-market-visualizer.jpg"
   },
   {
    "type": "youtube",
-   "id": "EUDMAxbTG0s",
+   "id": "hwoP2Rq0amg",
    "dest": "public/images/work/zoetis-petcare.jpg"
   },
   {
@@ -490,6 +485,11 @@
    "type": "original",
    "url": "https://caitlinworkman.com/wp-content/uploads/2016/01/aweacds.jpg",
    "dest": "assets-inbox/acc/aweacds.jpg"
+  },
+  {
+   "type": "youtube",
+   "id": "w8M1DuRo94s",
+   "dest": "public/images/work/samsung-owner-stories.jpg"
   }
  ]
 }
