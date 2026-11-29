@@ -1,36 +1,4 @@
-/* ---------- Preview bar (hidden comparison page only) ---------- */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  font-size: var(--fs-small);
-  color: var(--olive-text);
-  border-bottom: 1px solid var(--rule);
-}
-.barNav {
-  display: flex;
-  gap: 1.5rem;
-}
-.barNav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-/* ---------- Shared: the cover ---------- */
-.cover {
-  margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 0;
-}
-.coverImg {
-  height: auto; /* width set inline from the photo's proportions */
-  display: block;
-}
-
-/* ---------- Option A: contact sheet ---------- */
+/* Contact sheet: every photo in series order, whole, with its Polaroid frame */
 .sheet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -145,53 +113,9 @@
   outline-offset: 2px;
 }
 
-/* ---------- Option B: photobook spreads ---------- */
-.book {
-  display: grid;
-  gap: clamp(4rem, 2rem + 7vw, 9rem);
-  padding-top: clamp(2rem, 1rem + 3vw, 4rem);
-  border-top: 1px solid var(--ink);
-}
-.single {
-  display: flex;
-  justify-content: center;
-}
-.pair {
-  display: flex;
-  gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
-  align-items: flex-end;
-}
-.pair .page {
-  flex-basis: 0;
-  min-width: 0;
-}
-.page {
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-.pageImg {
-  width: 100%;
-  height: auto; /* whole photo, frame included */
-}
-.pageNum {
-  font-size: var(--fs-label);
-  color: var(--olive-text);
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 48rem) {
   .sheet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* On phones a pair stacks, closer together than the gap between spreads */
-  .pair {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
-  }
-  .pair .page {
-    flex-basis: auto;
   }
   /* Viewer on phones: arrows move below the photo, clear of its edges (swiping also works) */
   .stage {

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { Text } from "@/components/Text";
+import { ContactSheet } from "@/components/ContactSheet";
+import { Statement } from "@/components/Statement";
 import { getPhotoProjects } from "@/lib/content";
 import { siteConfig } from "@/site.config";
 import styles from "../photography.module.css";
@@ -29,7 +31,14 @@ export default async function Gallery({ params }: { params: Promise<{ project: s
   if (i === -1) notFound();
   const p = all[i];
   const next = all[(i + 1) % all.length];
-  const total = String(p.images.length).padStart(2, "0");
+
+  const cover = p.images[0];
+  const paras = p.body ? p.body.split(/\n\s*\n/) : [];
+  const para = (t: string, k: number) => (
+    <p key={k}>
+      <Text>{t}</Text>
+    </p>
+  );
 
   return (
     <article>
@@ -41,40 +50,32 @@ export default async function Gallery({ params }: { params: Promise<{ project: s
         </p>
         <h1 className={styles.galleryTitle}>{p.title}</h1>
         <p className={styles.count}>{p.images.length} photographs</p>
-        {p.body && (
-          <div className={styles.statement}>
-            {p.body.split(/\n\s*\n/).map((para, k) => (
-              <p key={k}>
-                <Text>{para}</Text>
-              </p>
-            ))}
-          </div>
-        )}
+
+        {/* Desktop: the cover (photo 01) on the left, the statement on the right. Phones: stacked. */}
+        <div className={styles.intro2}>
+          <figure className={styles.cover}>
+            <Photo
+              src={cover.src!}
+              alt={cover.alt}
+              width={cover.width!}
+              height={cover.height!}
+              sizes="(min-width: 62rem) 50vw, 100vw"
+              priority
+              className={styles.coverImg}
+              // Whole photo, bounded by the screen height for tall images
+              style={{ width: `min(100%, calc(80svh * ${cover.width} / ${cover.height}))` }}
+            />
+          </figure>
+          {paras.length > 0 && (
+            <Statement first={para(paras[0], 0)} rest={paras.slice(1).map((t, k) => para(t, k + 1))} />
+          )}
+        </div>
       </header>
 
-      {/* One photograph at a time, like the pages of a book. Original order and proportions. */}
-      <ol className={`wrap ${styles.plates}`}>
-        {p.images.map((img, n) => (
-          <li key={img.file} className={styles.plate}>
-            <figure className={styles.figure}>
-              <Photo
-                src={img.src!}
-                alt={img.alt}
-                width={img.width!}
-                height={img.height!}
-                sizes="(min-width: 62rem) 60vw, 92vw"
-                className={styles.plateImg}
-                priority={n === 0}
-                // Width set from the photo's own proportions, so its space is reserved before it loads
-                style={{ width: `min(100%, 64rem, calc(86svh * ${img.width} / ${img.height}))` }}
-              />
-              <figcaption className={styles.plateNum}>
-                {String(n + 1).padStart(2, "0")} / {total}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ol>
+      {/* Every photo, 01 included, in series order. Tapping one opens the full-screen viewer. */}
+      <ContactSheet
+        images={p.images.map((im) => ({ src: im.src!, alt: im.alt, width: im.width!, height: im.height! }))}
+      />
 
       {next && next.slug !== p.slug && (
         <nav aria-label="Next series" className={`wrap ${styles.next}`}>

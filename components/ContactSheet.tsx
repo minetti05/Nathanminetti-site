@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import v from "./preview.module.css";
+import v from "./ContactSheet.module.css";
 
 type Img = { src: string; alt: string; width: number; height: number };
 const pad = (n: number) => String(n).padStart(2, "0");

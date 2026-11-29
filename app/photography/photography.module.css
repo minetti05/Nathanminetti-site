@@ -125,48 +125,38 @@
   letter-spacing: -0.015em;
 }
 
-.statement {
-  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-  max-width: 36em;
-  font-size: var(--fs-lead);
-  line-height: 1.6;
-}
-.statement p + p {
-  margin-top: 1.1rem;
-}
 
-.plates {
+/* Series intro: cover left, statement right on desktop; stacked on phones */
+.intro2 {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   display: grid;
-  gap: clamp(4rem, 2rem + 8vw, 10rem);
-  padding-top: clamp(2rem, 1rem + 3vw, 4rem);
-  border-top: 1px solid var(--ink);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 2rem;
+  align-items: start;
 }
-
-.plate {
-  display: flex;
-  justify-content: center;
-}
-
-.figure {
+.cover {
+  grid-column: 1 / span 7;
   margin: 0;
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
+}
+.coverImg {
+  display: block;
+  height: auto; /* width set inline from the photo's proportions */
+}
+.intro2 > :last-child:not(.cover) {
+  grid-column: 8 / span 5;
+}
+@media (max-width: 62rem) {
+  .cover,
+  .intro2 > :last-child:not(.cover) {
+    grid-column: 1 / -1;
+  }
 }
 
-/* Shown whole: bounded by the screen's width and height, never cropped or stretched */
-.plateImg {
-  height: auto; /* width comes from the photo's own proportions (set inline) */
-}
-.figure {
-  width: 100%;
-}
 
-.plateNum {
-  font-size: var(--fs-label);
-  color: var(--olive-text);
-  font-variant-numeric: tabular-nums;
-}
+
+
+
 
 .next {
   margin-top: var(--section);
