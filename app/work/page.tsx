@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
-import { cardImage, getAllWork, type CaseStudy } from "@/lib/content";
+import { cardImage, getAllWork, getFeaturedWork, type CaseStudy } from "@/lib/content";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = pageMeta(
@@ -63,7 +63,8 @@ async function Entry({ c, priority }: { c: CaseStudy; priority: boolean }) {
 export default function WorkIndex() {
   // Newest first (brief section 6).
   const all = getAllWork();
-  const featured = all.filter((c) => c.featured);
+  // Featured cases in the same order as the homepage (featuredOrder); "More work" stays newest first.
+  const featured = getFeaturedWork();
   const more = all.filter((c) => !c.featured);
 
   return (
