@@ -312,6 +312,12 @@
 .caseBody > ul li:first-child {
   padding-top: 0;
 }
+/* A line after a list (e.g. Visa's "Across the account") */
+.caseBody > ul + p {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
 /* A list introduced by a sentence (e.g. ACC's Approach) */
 .caseBody > p + ul {
   margin-top: 1.25rem;
