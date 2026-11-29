@@ -28,7 +28,7 @@ type HomeContent = {
   };
   selectedWork: { heading: string; linkLabel: string };
   recognition: { heading: string; items: { award: string; project: string; href: string }[] };
-  photography: { heading: string; linkLabel: string };
+  photography: { heading: string; intro?: string; linkLabel: string };
   closing: { headline: string; cta: Cta };
 };
 
@@ -250,6 +250,11 @@ export default function HomePage() {
               {photography.linkLabel}
             </Link>
           </header>
+          {photography.intro && (
+            <p className={styles.photoIntro}>
+              <Text>{photography.intro}</Text>
+            </p>
+          )}
           <div className={styles.photo}>
             <div className={styles.photoLead}>
               {leadImage?.src && leadImage.width && leadImage.height && (
