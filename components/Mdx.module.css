@@ -1,0 +1,27 @@
+/* Pull-out story block inside a case study body (sits in the case body grid). */
+.moment {
+  grid-column: 1 / span 10 !important;
+  margin-top: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.momentLabel {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--olive-text);
+  margin-bottom: 1.25rem;
+}
+
+.momentText,
+.momentText p {
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  line-height: 1.4;
+  max-width: 34em;
+}
+
+@media (max-width: 48rem) {
+  .moment {
+    grid-column: 1 / -1 !important;
+  }
+}
