@@ -251,3 +251,8 @@
 .cardBody .proof {
   margin-top: 0.5rem;
 }
+
+/* Short cards: 16px from the tagline to the description */
+.workshop .workshopHead {
+  margin-bottom: 1rem;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { ClosingCta, DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
+import { DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
 import Link from "next/link";
 import { getAllWork, getPage } from "@/lib/content";
@@ -254,7 +254,12 @@ export default function WorkshopsPage() {
       </section>
 
 
-      <ClosingCta label={page.cta.label} href={page.cta.href} />
+      {/* Closing button, matching Advisory's "Start a Partnership Audit" */}
+      <section className={`wrap ${s.section}`}>
+        <Link href={page.cta.href} className="btn btn-primary">
+          {page.cta.label}
+        </Link>
+      </section>
     </>
   );
 }
