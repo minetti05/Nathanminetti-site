@@ -13,8 +13,6 @@ type Contact = {
   headline: string;
   copy: string;
   form: FormCopy;
-  inquiryTypes: string[];
-  workshopOptions: string[];
   alternativesHeading: string;
 };
 
@@ -52,7 +50,7 @@ export default function ContactPage() {
 
       <div className={c.formCol}>
         <Suspense fallback={null}>
-          <ContactForm copy={page.form} inquiryTypes={page.inquiryTypes} workshopOptions={page.workshopOptions} />
+          <ContactForm copy={page.form} />
         </Suspense>
       </div>
     </section>

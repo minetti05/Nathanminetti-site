@@ -2,15 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { sourceKey } from "@/lib/contactSources";
 import styles from "./ContactForm.module.css";
 
 export type FormCopy = {
   name: string;
-  company: string;
   email: string;
-  inquiry: string;
-  inquiryPlaceholder: string;
-  workshop: string;
   message: string;
   submit: string;
   sending: string;
@@ -19,21 +16,14 @@ export type FormCopy = {
   required: string;
 };
 
-const WORKSHOPS = "Executive Workshops";
-
-export function ContactForm({
-  copy,
-  inquiryTypes,
-  workshopOptions,
-}: {
-  copy: FormCopy;
-  inquiryTypes: string[];
-  workshopOptions: string[];
-}) {
-  // ?inquiry=Executive%20Workshops (from the Workshops page) preselects the type.
+/**
+ * Three fields: name, email, message (all required). If the visitor arrived from one of the
+ * site's buttons (/contact?via=workshops), that source is kept silently and sent with the
+ * message; it only appears in the email subject.
+ */
+export function ContactForm({ copy }: { copy: FormCopy }) {
   const params = useSearchParams();
-  const fromUrl = params.get("inquiry") ?? "";
-  const [inquiry, setInquiry] = useState(inquiryTypes.includes(fromUrl) ? fromUrl : "");
+  const via = sourceKey(params.get("via"), params.get("inquiry"));
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -41,7 +31,7 @@ export function ContactForm({
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
     setState("sending");
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = { ...Object.fromEntries(new FormData(form).entries()), via };
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -52,7 +42,6 @@ export function ContactForm({
       if (res.ok && json.ok) {
         setState("sent");
         form.reset();
-        setInquiry("");
       } else {
         setState("error");
       }
@@ -69,70 +58,30 @@ export function ContactForm({
     );
   }
 
+  const req = <span className={styles.req}>({copy.required.toLowerCase()})</span>;
+
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="cf-name">
-            {copy.name} <span className={styles.req}>({copy.required.toLowerCase()})</span>
+            {copy.name} {req}
           </label>
           <input id="cf-name" name="name" type="text" autoComplete="name" required />
         </div>
         <div className={styles.field}>
-          <label htmlFor="cf-company">{copy.company}</label>
-          <input id="cf-company" name="company" type="text" autoComplete="organization" />
-        </div>
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="cf-email">
-          {copy.email} <span className={styles.req}>({copy.required.toLowerCase()})</span>
-        </label>
-        <input id="cf-email" name="email" type="email" autoComplete="email" required />
-      </div>
-
-      <div className={styles.row}>
-        <div className={styles.field}>
-          <label htmlFor="cf-inquiry">
-            {copy.inquiry} <span className={styles.req}>({copy.required.toLowerCase()})</span>
+          <label htmlFor="cf-email">
+            {copy.email} {req}
           </label>
-          <select
-            id="cf-inquiry"
-            name="inquiry"
-            required
-            value={inquiry}
-            onChange={(e) => setInquiry(e.target.value)}
-          >
-            <option value="" disabled>
-              {copy.inquiryPlaceholder}
-            </option>
-            {inquiryTypes.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+          <input id="cf-email" name="email" type="email" autoComplete="email" required />
         </div>
-
-        {inquiry === WORKSHOPS && (
-          <div className={styles.field}>
-            <label htmlFor="cf-workshop">{copy.workshop}</label>
-            <select id="cf-workshop" name="workshop" defaultValue={workshopOptions[0]}>
-              {workshopOptions.map((w) => (
-                <option key={w} value={w}>
-                  {w}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
       </div>
 
       <div className={styles.field}>
         <label htmlFor="cf-message">
-          {copy.message} <span className={styles.req}>({copy.required.toLowerCase()})</span>
+          {copy.message} {req}
         </label>
-        <textarea id="cf-message" name="message" rows={7} required />
+        <textarea id="cf-message" name="message" rows={8} required />
       </div>
 
       {/* Honeypot: hidden from people, tempting to bots */}

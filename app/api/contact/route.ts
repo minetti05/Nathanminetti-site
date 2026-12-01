@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/site.config";
+import { CONTACT_SOURCES } from "@/lib/contactSources";
 
 /**
  * Contact form handler. Sends the message by email through Resend.
@@ -26,13 +27,13 @@ export async function POST(req: Request) {
   if (clean(body.website)) return NextResponse.json({ ok: true });
 
   const name = clean(body.name, 200);
-  const company = clean(body.company, 200);
   const email = clean(body.email, 320);
-  const inquiry = clean(body.inquiry, 100);
-  const workshop = clean(body.workshop, 100);
   const message = clean(body.message);
+  // Which button brought them here, if any: only known sources are used.
+  const viaKey = clean(body.via, 50);
+  const via = Object.hasOwn(CONTACT_SOURCES, viaKey) ? CONTACT_SOURCES[viaKey] : "";
 
-  if (!name || !email || !isEmail(email) || !inquiry || !message) {
+  if (!name || !email || !isEmail(email) || !message) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 422 });
   }
 
@@ -44,13 +45,11 @@ export async function POST(req: Request) {
 
   const to = process.env.CONTACT_TO || siteConfig.email;
   const from = process.env.CONTACT_FROM || "Website <onboarding@resend.dev>";
-  const subject = `Website inquiry: ${inquiry}${workshop ? ` (${workshop})` : ""} from ${name}`;
+  const subject = `Website inquiry from ${name}${via ? ` (via ${via})` : ""}`;
   const rows: [string, string][] = [
     ["Name", name],
-    ["Company", company],
     ["Email", email],
-    ["Inquiry type", inquiry],
-    ["Workshop", workshop],
+    ["Came from", via ? `${via} page` : ""],
   ];
   const text = `${rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`;
   const html = `${rows
