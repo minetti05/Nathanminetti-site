@@ -40,6 +40,10 @@ export type CaseStudy = {
   dek?: string;
   /** Overrides the dek on homepage and Work index cards ("" shows none). */
   cardDek?: string;
+  /** An award, shown on homepage cards and on the case page next to the role line. */
+  award?: string;
+  /** A highlight for homepage cards only, when there is no award (e.g. Visa). */
+  cardTag?: string;
   /** Pinned cases come first on the Work index, ahead of the newest-first order. */
   pinned?: boolean;
   /** Small closing note on the case page, e.g. "Some details are confidential." */

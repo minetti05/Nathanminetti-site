@@ -22,7 +22,7 @@ type HomeContent = {
   };
   selectedWork: { heading: string; cases: string[]; linkLabel: string };
   photography: { heading: string; line: string; linkLabel: string };
-  closing: { headline: string; cta: Cta };
+  closing: { headline: string; line?: string; cta: Cta };
 };
 
 const home = getPage<HomeContent>("home");
@@ -46,6 +46,11 @@ async function WorkCard({ c, priority = false }: { c: CaseStudy; priority?: bool
           <Text>{c.title}</Text>
         </Link>
       </h3>
+      {(c.cardTag ?? c.award) && (
+        <p className={styles.workTag}>
+          <Text>{c.cardTag ?? c.award}</Text>
+        </p>
+      )}
     </article>
   );
 }
@@ -241,6 +246,11 @@ export default function HomePage() {
         <h2 id="closing-heading" className={styles.closingHeadline}>
           <Text>{closing.headline}</Text>
         </h2>
+        {closing.line && (
+          <p className={styles.closingLine}>
+            <Text>{closing.line}</Text>
+          </p>
+        )}
         <Link href={closing.cta.href} className={`btn btn-primary ${styles.closingBtn}`}>
           {closing.cta.label}
         </Link>

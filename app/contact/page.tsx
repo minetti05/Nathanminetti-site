@@ -31,6 +31,7 @@ export default function ContactPage() {
           <Text>{page.copy}</Text>
         </p>
 
+
         <div className={c.alt}>
           <h2 className={c.altHeading}>{page.alternativesHeading}</h2>
           <ul className={c.altList}>

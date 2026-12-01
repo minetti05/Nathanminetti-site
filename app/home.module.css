@@ -193,6 +193,14 @@
   line-height: 1.1;
 }
 
+/* Award or highlight tag under a card title */
+.workTag {
+  margin-top: 0.75rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--olive-text);
+}
+
 /* ---------- Photography: one image, one line, one link ---------- */
 
 .photo {
@@ -244,6 +252,12 @@
   line-height: var(--lh-tight);
   letter-spacing: -0.015em;
   max-width: 11em;
+}
+
+.closingLine {
+  margin-top: 1.5rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
 }
 
 .closingBtn {

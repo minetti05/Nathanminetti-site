@@ -76,26 +76,6 @@ export default function AboutPage() {
               <Text>{para}</Text>
             </p>
           ))}
-          {page.partners && (
-            <div className={a.partners}>
-              <h2 className={a.partnersHeading}>{smartQuotes(page.partners.label)}</h2>
-              <dl className={a.partnerGroups}>
-                {page.partners.groups.map((g) => (
-                  <div key={g.name}>
-                    <dt className={a.partnersLabel}>{g.name}</dt>
-                    <dd>
-                      <Text>{g.list}</Text>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {page.partners.closing && (
-                <p className={a.partnersClosing}>
-                  <Text>{page.partners.closing}</Text>
-                </p>
-              )}
-            </div>
-          )}
           {page.personal?.text && (
             <div className={a.personal}>
               <DraftTag show={!!page.personal.draft} />
@@ -114,6 +94,26 @@ export default function AboutPage() {
                   </>
                 )}
               </p>
+            </div>
+          )}
+          {page.partners && (
+            <div className={a.partners}>
+              <h2 className={a.partnersHeading}>{smartQuotes(page.partners.label)}</h2>
+              <dl className={a.partnerGroups}>
+                {page.partners.groups.map((g) => (
+                  <div key={g.name}>
+                    <dt className={a.partnersLabel}>{g.name}</dt>
+                    <dd>
+                      <Text>{g.list}</Text>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {page.partners.closing && (
+                <p className={a.partnersClosing}>
+                  <Text>{page.partners.closing}</Text>
+                </p>
+              )}
             </div>
           )}
         </div>

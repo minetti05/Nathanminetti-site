@@ -104,6 +104,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Text>{c.role}</Text>
             </dd>
           </div>
+          {c.award && (
+            <div>
+              <dt>Award</dt>
+              <dd className={styles.creditsAward}>
+                <Text>{c.award}</Text>
+              </dd>
+            </div>
+          )}
         </dl>
       </header>
 
