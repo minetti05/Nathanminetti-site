@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { ClosingCta, DraftTag, PageIntro, Steps, pageStyles as s, type Step } from "@/components/PageBlocks";
+import { ClosingCta, DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
 import Link from "next/link";
 import { getAllWork, getPage } from "@/lib/content";
 import w from "./workshops.module.css";
 
+type CaseLink = { work: string; label?: string };
+
 type Workshop = {
   title: string;
   lines: string[];
-  problem: string;
-  attend: string;
-  method: string;
-  deliverables: string[];
-  outcome: string;
-  proof?: { work: string; label?: string }[];
+  /** Flagship only */
+  problem?: string;
+  audience?: string;
+  leaveWith?: string[];
+  /** Short cards */
+  summary?: string;
+  for?: string;
+  see?: CaseLink[];
 };
 
 type Workshops = {
@@ -26,7 +30,7 @@ type Workshops = {
   howHeading: string;
   howLead?: string;
   how: { label: string; value: string; detail?: string }[];
-  labels: { problem: string; attend: string; method: string; deliverables: string; outcome: string; proof?: string };
+  labels: { problem: string; audience: string; leaveWith: string; for: string; see: string };
   workshops: Workshop[];
   agenda?: {
     heading: string;
@@ -39,8 +43,6 @@ type Workshops = {
     afterwards?: string;
     items: { time: string; title: string; detail?: string }[];
   };
-  methodHeading: string;
-  steps: Step[];
   cta: { label: string; href: string };
 };
 
@@ -53,60 +55,78 @@ const proofHref = (slug: string) => (work.find((c) => c.slug === slug)?.featured
 
 export const metadata: Metadata = pageMeta(page.title, page.description);
 
-/** Problem, audience, methodology, deliverables and outcome: the same template for every workshop. */
-function WorkshopBody({ ws }: { ws: Workshop }) {
+/** Compact text links to case studies, e.g. "See: Background Joys · SpongeBob" */
+function SeeLinks({ links }: { links?: CaseLink[] }) {
+  if (!links || links.length === 0) return null;
+  return (
+    <p className={w.proof}>
+      <span className={w.proofLabel}>{L.see}:</span>{" "}
+      {links.map((p, k) => (
+        <span key={p.work}>
+          {k > 0 && <span aria-hidden="true"> · </span>}
+          <Link href={proofHref(p.work)} className="link">
+            {p.label ?? p.work}
+          </Link>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** The flagship in full: the problem, who it's for, and what you leave with. */
+function FlagshipBody({ ws }: { ws: Workshop }) {
   return (
     <div className={w.body}>
       <dl className={w.details}>
-        <div>
-          <dt className={s.label}>{L.problem}</dt>
-          <dd>
-            <Text>{ws.problem}</Text>
-          </dd>
-        </div>
-        <div>
-          <dt className={s.label}>{L.attend}</dt>
-          <dd>
-            <Text>{ws.attend}</Text>
-          </dd>
-        </div>
-        <div>
-          <dt className={s.label}>{L.method}</dt>
-          <dd>
-            <Text>{ws.method}</Text>
-          </dd>
-        </div>
+        {ws.problem && (
+          <div>
+            <dt className={s.label}>{L.problem}</dt>
+            <dd>
+              <Text>{ws.problem}</Text>
+            </dd>
+          </div>
+        )}
+        {ws.audience && (
+          <div>
+            <dt className={s.label}>{L.audience}</dt>
+            <dd>
+              <Text>{ws.audience}</Text>
+            </dd>
+          </div>
+        )}
       </dl>
-      <div className={w.deliverables}>
-        <h4 className={s.label}>{L.deliverables}</h4>
-        <ol className={w.outputs}>
-          {ws.deliverables.map((o) => (
-            <li key={o}>
-              <Text>{o}</Text>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className={w.outcome}>
-        <h4 className={s.label}>{L.outcome}</h4>
-        <p className={w.outcomeText}>
-          <Text>{ws.outcome}</Text>
-        </p>
-      </div>
-      {ws.proof && ws.proof.length > 0 && (
-        // Compact text links to the case studies, as on Advisory
-        <p className={w.proof}>
-          <span className={w.proofLabel}>{L.proof ?? "Proof"}:</span>{" "}
-          {ws.proof.map((p, k) => (
-            <span key={p.work}>
-              {k > 0 && <span aria-hidden="true"> · </span>}
-              <Link href={proofHref(p.work)} className="link">
-                {p.label ?? p.work}
-              </Link>
-            </span>
-          ))}
+      {ws.leaveWith && ws.leaveWith.length > 0 && (
+        <div className={w.deliverables}>
+          <h4 className={s.label}>{L.leaveWith}</h4>
+          <ol className={w.outputs}>
+            {ws.leaveWith.map((o) => (
+              <li key={o}>
+                <Text>{o}</Text>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <SeeLinks links={ws.see} />
+    </div>
+  );
+}
+
+/** A short card: two sentences, a "For:" line, and links where given. */
+function CardBody({ ws }: { ws: Workshop }) {
+  return (
+    <div className={w.cardBody}>
+      {ws.summary && (
+        <p className={w.cardSummary}>
+          <Text>{ws.summary}</Text>
         </p>
       )}
+      {ws.for && (
+        <p className={w.cardFor}>
+          <span className={w.proofLabel}>{L.for}:</span> <Text>{ws.for}</Text>
+        </p>
+      )}
+      <SeeLinks links={ws.see} />
     </div>
   );
 }
@@ -163,7 +183,7 @@ export default function WorkshopsPage() {
                 ))}
               </ul>
             </header>
-            <WorkshopBody ws={flagship} />
+            <FlagshipBody ws={flagship} />
           </article>
         )}
 
@@ -228,19 +248,11 @@ export default function WorkshopsPage() {
                 ))}
               </ul>
             </header>
-            <WorkshopBody ws={ws} />
+            <CardBody ws={ws} />
           </article>
         ))}
       </section>
 
-      <section className={`wrap ${s.section}`} aria-labelledby="method-heading">
-        <header className={s.sectionHead}>
-          <h2 id="method-heading" className={s.sectionTitle}>
-            {page.methodHeading}
-          </h2>
-        </header>
-        <Steps steps={page.steps} />
-      </section>
 
       <ClosingCta label={page.cta.label} href={page.cta.href} />
     </>
