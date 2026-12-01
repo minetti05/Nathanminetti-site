@@ -13,42 +13,40 @@
   padding-top: clamp(3.5rem, 1.5rem + 6vw, 8rem);
 }
 
-.heroHeadline {
-  grid-column: 1 / span 11;
-  font-size: var(--fs-display);
-  font-weight: 400;
-  line-height: var(--lh-tight);
-  letter-spacing: -0.015em;
-  max-width: 12.5em;
+.heroInner {
+  grid-column: 1 / span 9;
 }
 
-.heroBody {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--ink);
+/* "Hi, I’m Nathan.": like the label above Advisory's headline */
+.heroEyebrow {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--olive-text);
+  margin-bottom: clamp(1rem, 0.5rem + 1.5vw, 2rem);
 }
-.heroBody > * {
-  grid-column: 7 / span 6;
+
+/* Cormorant at Heading size (36/26), not Display */
+.heroHeadline {
+  font-size: var(--fs-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 22em;
+  text-wrap: balance;
 }
 
 .heroCopy {
+  margin-top: 1.5rem; /* 24px below the headline, no rule */
   font-size: var(--fs-lead);
-  line-height: 1.55;
+  line-height: 1.5;
   max-width: 34em;
-}
-.heroCopy p + p {
-  margin-top: 0.75rem;
 }
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 2rem; /* 32px */
 }
 
 /* ---------- Section frame ---------- */
@@ -253,14 +251,7 @@
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 62rem) {
-  .heroBody > * {
-    grid-column: 4 / -1;
-  }
-}
-
-@media (max-width: 48rem) {
-  .heroHeadline,
-  .heroBody > * {
+  .heroInner {
     grid-column: 1 / -1;
   }
 }

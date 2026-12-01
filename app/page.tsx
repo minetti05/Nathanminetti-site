@@ -12,7 +12,10 @@ type Cta = { label: string; href: string };
 type HomeContent = {
   title: string;
   description: string;
-  hero: { headline: string; copy: string | string[]; primaryCta: Cta; secondaryCta: Cta };
+  hero: {
+    eyebrow?: string;
+    headline: string;
+    copy: string; primaryCta: Cta; secondaryCta: Cta };
   believe?: { heading: string; paragraphs: string[] };
   whatIDo: {
     heading: string;
@@ -113,19 +116,20 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Hero */}
+      {/* Hero: small greeting, the headline at Heading size, one Lead line, then the buttons */}
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-heading">
-        <h1 id="hero-heading" className={styles.heroHeadline}>
-          <Text>{hero.headline}</Text>
-        </h1>
-        <div className={styles.heroBody}>
-          <div className={styles.heroCopy}>
-            {(Array.isArray(hero.copy) ? hero.copy : [hero.copy]).map((t, k) => (
-              <p key={k}>
-                <Text>{t}</Text>
-              </p>
-            ))}
-          </div>
+        <div className={styles.heroInner}>
+          {hero.eyebrow && (
+            <p className={styles.heroEyebrow}>
+              <Text>{hero.eyebrow}</Text>
+            </p>
+          )}
+          <h1 id="hero-heading" className={styles.heroHeadline}>
+            <Text>{hero.headline}</Text>
+          </h1>
+          <p className={styles.heroCopy}>
+            <Text>{hero.copy}</Text>
+          </p>
           <div className={styles.ctas}>
             <Link href={hero.primaryCta.href} className="btn btn-primary">
               {hero.primaryCta.label}
