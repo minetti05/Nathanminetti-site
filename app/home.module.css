@@ -65,8 +65,9 @@
   font-size: var(--fs-label);
 }
 
+/* Desktop: the proof line sits in the subhead's column, right under the buttons */
 .introText {
-  grid-column: 4 / span 8;
+  grid-column: 7 / span 6;
   font-size: var(--fs-lead);
   line-height: 1.55;
   max-width: 38em;
@@ -188,7 +189,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
   row-gap: 1.75rem;
-  align-items: end;
+  align-items: center;
 }
 
 .photoImg {
@@ -249,11 +250,21 @@
     margin: 0 0 1rem;
   }
   .introText {
-    grid-column: 1 / -1;
+    grid-column: 4 / -1;
+  }
+}
+
+/* Above phone width the proof line follows the buttons at half the usual gap */
+@media (min-width: 48.0625rem) {
+  .intro {
+    padding-top: calc(var(--section) / 2);
   }
 }
 
 @media (max-width: 48rem) {
+  .introText {
+    grid-column: 1 / -1;
+  }
   .heroHeadline,
   .heroBody > * {
     grid-column: 1 / -1;

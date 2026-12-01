@@ -77,7 +77,16 @@ export default function WorkIndex() {
         <h1 className={styles.pageTitle}>Selected Work</h1>
       </header>
 
-      {/* Recognition, above the case studies */}
+
+      <section className="wrap" aria-label="Featured case studies">
+        <ul className={styles.ledger}>
+          {featured.map((c, i) => (
+            <Entry key={c.slug} c={c} priority={i < 2} />
+          ))}
+        </ul>
+      </section>
+
+      {/* Recognition, between the featured case studies and More work */}
       <section className={styles.recognition} aria-labelledby="recognition-heading">
         <div className={`wrap ${styles.recognitionInner}`}>
           <h2 id="recognition-heading" className={styles.recognitionLabel}>
@@ -96,14 +105,6 @@ export default function WorkIndex() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="wrap" aria-label="Featured case studies">
-        <ul className={styles.ledger}>
-          {featured.map((c, i) => (
-            <Entry key={c.slug} c={c} priority={i < 2} />
-          ))}
-        </ul>
       </section>
 
       {more.length > 0 && (
