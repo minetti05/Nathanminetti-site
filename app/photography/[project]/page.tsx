@@ -20,7 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ project: string }> }): Promise<Metadata> {
   const { project } = await params;
   const p = projects().find((x) => x.slug === project);
-  return p ? pageMeta(`${p.title} · Photography`, `${p.title}: ${p.images.length} instant film photographs by Nathan Minetti.`) : {};
+  if (!p) return {};
+  // The series shares its own cover (photo 01), not the site's default image.
+  const cover = p.images[0];
+  return pageMeta(`${p.title} · Photography`, `${p.title}: ${p.images.length} instant film photographs by Nathan Minetti.`, {
+    image: cover?.src ? { url: cover.src, alt: cover.alt } : undefined,
+  });
 }
 
 export default async function Gallery({ params }: { params: Promise<{ project: string }> }) {

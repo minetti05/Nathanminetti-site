@@ -1,3 +1,4 @@
+import { shareAlt } from "./shareAlt";
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
 
@@ -26,13 +27,13 @@ export function pageMeta(
       // Case pages share their own image (a video still or album art), described by its alt text.
       images: opts.image
         ? [{ url: opts.image.url, alt: opts.image.alt }]
-        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name}` }],
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: shareAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: full,
       description,
-      images: opts.image ? [{ url: opts.image.url, alt: opts.image.alt }] : ["/twitter-image"],
+      images: opts.image ? [{ url: opts.image.url, alt: opts.image.alt }] : [{ url: "/twitter-image", alt: shareAlt }],
     },
   };
 }

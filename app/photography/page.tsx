@@ -12,7 +12,12 @@ import styles from "./photography.module.css";
 type PhotoPage = { title: string; description: string; intro?: string; introDraft?: boolean };
 const page = getPage<PhotoPage>("photography");
 
-export const metadata: Metadata = pageMeta(page.title, page.description);
+// The index shares the same photo the homepage shows (Brooklyn Holds Its Breath's chosen image).
+const lead = getPhotoProjects().find((p) => p.images.length > 0);
+const leadImage = lead?.images.find((img) => img.file === lead.homepageImage) ?? lead?.images[0];
+export const metadata: Metadata = pageMeta(page.title, page.description, {
+  image: leadImage?.src ? { url: leadImage.src, alt: leadImage.alt } : undefined,
+});
 
 export default function PhotographyIndex() {
   if (!siteConfig.photography.enabled) notFound();
