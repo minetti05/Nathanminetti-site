@@ -1,0 +1,25 @@
+/* Custom 404: display heading, one Lead line, one button (matches the homepage closing). */
+.notFound {
+  padding-top: clamp(3.5rem, 1.5rem + 6vw, 8rem);
+  padding-bottom: var(--section);
+  min-height: 55vh;
+}
+
+.heading {
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  max-width: 11em;
+  text-wrap: balance;
+}
+
+.line {
+  margin-top: 1.5rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+.button {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
