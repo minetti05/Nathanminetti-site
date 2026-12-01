@@ -213,6 +213,14 @@
   .challengeBody {
     grid-column: 1 / -1;
   }
+  /* Stacked cards: question, description and proof line up with the title,
+     so the number hangs in its own column (number width + gap) */
+  .num {
+    width: 1rem; /* fixed, so the text below can hang from the title's left edge */
+  }
+  .challengeBody {
+    padding-left: calc(1rem + 0.875rem);
+  }
   .engagements {
     grid-template-columns: minmax(0, 1fr);
   }
