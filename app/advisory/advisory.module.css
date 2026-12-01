@@ -1,56 +1,12 @@
-/* ---------- Point of view ---------- */
-
-.pov {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 2.5rem;
-  align-items: start;
-}
-
-.povText {
-  grid-column: 1 / span 7;
-  font-size: var(--fs-lead); /* same as the intro paragraph */
-  line-height: 1.55;
-  max-width: 34em;
-}
-
-.bring {
-  grid-column: 9 / span 4;
-  padding-top: 0.6rem;
-}
-
-/* Without a point of view, What I bring sits right under the intro, in the intro's column */
-.bringOnly {
-  padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-}
-.bringUnderIntro {
-  grid-column: 7 / span 6;
-}
-
-.bringList li {
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--fs-lead); /* same as the intro paragraph */
-  line-height: 1.45;
-}
-
-/* ---------- Challenges ---------- */
-
 /*
- * Cards: one thin rule between cards only, with equal space (40px) above and below it.
- * No rule under the group label or above the proof line.
+ * Advisory. Where I can help: four numbered cards, one thin rule between cards only,
+ * with equal space (40px) above and below it. Then How it starts and the button.
  */
-.group + .group {
-  margin-top: 4rem;
-}
 
-.groupHeading {
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--olive-text);
-  margin-bottom: 1.5rem;
+.challenges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .challenge {
@@ -60,17 +16,19 @@
   row-gap: 1.5rem; /* 24px between title and question when stacked */
   padding-block: 2.5rem;
 }
+
 .challenge + .challenge {
   border-top: 1px solid var(--rule);
 }
+
 .challenge:first-child {
   padding-top: 0;
 }
+
 .challenge:last-child {
   padding-bottom: 0;
 }
 
-/* Number and title on one line, the number small, muted and top-aligned */
 .challengeHead {
   grid-column: 1 / span 5;
   display: flex;
@@ -97,31 +55,11 @@
   max-width: 12em;
 }
 
-.engagement[id] {
-  scroll-margin-top: 6rem;
-}
-
-.challengeDraft {
-  margin-top: 1rem;
-}
-.challengeDraft :global(.ph) {
-  font-size: var(--fs-label);
-}
-
 .challengeBody {
   grid-column: 7 / span 6;
 }
 
-/* The client's question (Lead, in quotation marks, never italic), then the description (Body) */
-.question {
-  font-size: var(--fs-body);
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--ink);
-  max-width: 34em;
-}
 .description {
-  margin-top: 0.5rem; /* 8px: reads as the question's next line */
   font-size: var(--fs-body);
   line-height: 1.6;
   max-width: 34em;
@@ -131,115 +69,36 @@
   margin-top: 1rem; /* 16px below the description, no rule */
   font-size: var(--fs-small);
 }
+
 .proofLabel {
   color: var(--olive-text);
   font-weight: 500;
 }
 
-
-
-/* ---------- A typical first month ---------- */
-
-.monthNote {
-  max-width: 40em;
-  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  font-size: var(--fs-small);
-  color: var(--olive-text);
+/* How it starts: two paragraphs at Body size, then the button */
+.start {
+  max-width: 38em;
+  font-size: var(--fs-body);
+  line-height: 1.65;
 }
-.monthNote :global(.ph) {
-  display: inline-block;
-  margin-bottom: 0.5rem;
+.start p + p {
+  margin-top: 1rem;
 }
-
-.weeks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 2rem;
-}
-
-.week {
-  padding-top: 1rem;
-  border-top: 1px solid var(--ink);
-}
-
-.weekWhat {
-  margin-bottom: 1.25rem;
-}
-
-.weekOutput {
-  font-weight: 500;
-}
-
-/* ---------- Engagement types ---------- */
-
-.engagements {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: 2.5rem;
-}
-
-.engagement {
-  padding-top: 1rem;
-  border-top: 1px solid var(--ink);
-}
-
-.engagementName {
-  font-size: var(--fs-h3);
-  line-height: 1.1;
-}
-
-.engagementWhat {
-  margin-top: 0.9rem;
-  margin-bottom: 1.5rem;
-}
-
-.engagementFor {
-  font-size: var(--fs-small);
-}
-
-.engagementCta {
-  margin-top: 1.5rem;
-}
-
-/* ---------- Who I work with ---------- */
-
-.whoText {
-  margin-top: 0.25rem;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
-  max-width: 40em;
+.startCta {
+  margin-top: 2rem;
 }
 
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 62rem) {
-  .povText,
-  .bring,
-  .bringUnderIntro,
   .challengeHead,
   .challengeBody {
     grid-column: 1 / -1;
   }
-  /* Stacked cards: question, description and proof line up with the title,
-     so the number hangs in its own column (number width + gap) */
   .num {
     width: 1rem; /* fixed, so the text below can hang from the title's left edge */
   }
   .challengeBody {
     padding-left: calc(1rem + 0.875rem);
-  }
-  .engagements {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .weeks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 48rem) {
-  .weeks {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

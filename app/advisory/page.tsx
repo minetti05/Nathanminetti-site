@@ -1,47 +1,31 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { ClosingCta, DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
+import { PageIntro, pageStyles as s } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
 import { getAllWork, getPage } from "@/lib/content";
 import a from "./advisory.module.css";
 
 type Challenge = {
-  title: string;
-  /** The client's question, shown in quotation marks at Lead size. */
+  /** The client's question, used as the card title (shown in curly quotation marks). */
   question: string;
   /** One or two sentences at Body size. */
   description: string;
-  draft?: boolean;
   proof?: { work: string; label?: string }[];
 };
 
 type Advisory = {
-  sub?: string;
   title: string;
   description: string;
   eyebrow: string;
   headline: string;
+  sub?: string;
   intro: string;
-  pov?: string;
-  bringHeading: string;
-  bring: string[];
   challengesHeading: string;
   labels: { proof: string };
   challenges: Challenge[];
-  challengeGroups?: { heading: string; count: number }[];
-  firstMonth?: {
-    heading: string;
-    draft?: boolean;
-    note: string;
-    outputLabel: string;
-    weeks: { label: string; stage: string; what: string; output: string }[];
-  };
-  engagementsHeading: string;
-  engagements: { name: string; id?: string; what: string; goodFor: string; cta?: { label: string; href: string } }[];
-  goodForLabel: string;
-  whoHeading: string;
-  who: string;
+  startHeading: string;
+  start: string[];
   cta: { label: string; href: string };
 };
 
@@ -53,81 +37,37 @@ const proofHref = (slug: string) => (work.find((c) => c.slug === slug)?.featured
 
 export const metadata: Metadata = pageMeta(page.title, page.description);
 
+/** Order: intro, Where I can help (four numbered cards), How it starts, then the button. */
 export default function AdvisoryPage() {
   const L = page.labels;
-  // Optional group headers over consecutive challenges; without them, one ungrouped list.
-  let start = 0;
-  const groups = (page.challengeGroups ?? [{ heading: "", count: page.challenges.length }]).map((g) => {
-    const out = { ...g, start };
-    start += g.count;
-    return out;
-  });
   return (
     <>
       <PageIntro eyebrow={page.eyebrow} title={page.headline} sub={page.sub} lead={page.intro} />
 
-      {/* What I bring: follows the intro directly, in the same column (an optional point of view sits to its left) */}
-      <section
-        className={`wrap ${a.pov} ${page.pov ? s.section : a.bringOnly}`}
-        aria-label={page.pov ? "Point of view" : page.bringHeading}
-      >
-        {page.pov && (
-          <p className={a.povText}>
-            <Text>{page.pov}</Text>
-          </p>
-        )}
-        <div className={page.pov ? a.bring : a.bringUnderIntro}>
-          <h2 className={s.label}>{page.bringHeading}</h2>
-          <ul className={a.bringList}>
-            {page.bring.map((b) => (
-              <li key={b}>
-                <Text>{b}</Text>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Where I help: five cards in two groups */}
+      {/* Where I can help: four numbered cards, each titled by the client's question */}
       <section className={`wrap ${s.section}`} aria-labelledby="challenges-heading">
         <header className={s.sectionHead}>
           <h2 id="challenges-heading" className={s.sectionTitle}>
             {page.challengesHeading}
           </h2>
         </header>
-        {groups.map((g) => {
-          const groupItems = page.challenges
-            .map((c, i) => ({ c, i }))
-            .slice(g.start, g.start + g.count);
-          return (
-            <div key={g.heading || "all"} className={a.group}>
-              {g.heading && <h3 className={a.groupHeading}>{g.heading}</h3>}
-              <ol className={a.challenges} start={g.start + 1}>
-                {groupItems.map(({ c, i }) => (
-            <li key={c.title} className={i < groups[0].count ? `${a.challenge} ${a.challengeLead}` : a.challenge}>
+        <ol className={a.challenges}>
+          {page.challenges.map((c, i) => (
+            <li key={c.question} className={a.challenge}>
               <div className={a.challengeHead}>
                 <span className={a.num} aria-hidden="true">
                   {i + 1}
                 </span>
-                <h4 className={a.challengeTitle}>
-                  <Text>{c.title}</Text>
-                </h4>
-                {c.draft && (
-                  <p className={a.challengeDraft}>
-                    <DraftTag />
-                  </p>
-                )}
+                <h3 className={a.challengeTitle}>
+                  “<Text>{c.question}</Text>”
+                </h3>
               </div>
               <div className={a.challengeBody}>
-                {/* The question first (Lead size, in quotation marks), then the description (Body size) */}
-                <p className={a.question}>
-                  “<Text>{c.question}</Text>”
-                </p>
                 <p className={a.description}>
                   <Text>{c.description}</Text>
                 </p>
                 {c.proof && c.proof.length > 0 && (
-                  // Compact text links to the case studies, e.g. "Proof: Background Joys · SpongeBob"
+                  // Compact text links to the case studies, e.g. "Proof: SpongeBob · Background Joys"
                   <p className={a.proof}>
                     <span className={a.proofLabel}>{L.proof}:</span>{" "}
                     {c.proof.map((p, k) => (
@@ -143,86 +83,27 @@ export default function AdvisoryPage() {
               </div>
             </li>
           ))}
-              </ol>
-            </div>
-          );
-        })}
+        </ol>
       </section>
 
-      {/* A typical first month (illustrative) */}
-      {page.firstMonth && (
-        <section className={`wrap ${s.section}`} aria-labelledby="month-heading">
-          <header className={s.sectionHead}>
-            <h2 id="month-heading" className={s.sectionTitle}>
-              {page.firstMonth.heading}
-            </h2>
-          </header>
-          <div className={a.monthNote}>
-            <DraftTag show={!!page.firstMonth.draft} />
-            <p>
-              <Text>{page.firstMonth.note}</Text>
-            </p>
-          </div>
-          <ol className={a.weeks}>
-            {page.firstMonth.weeks.map((w) => (
-              <li key={w.label} className={a.week}>
-                <p className={s.label}>
-                  {w.label} · {w.stage}
-                </p>
-                <p className={a.weekWhat}>
-                  <Text>{w.what}</Text>
-                </p>
-                <p className={s.label}>{page.firstMonth!.outputLabel}</p>
-                <p className={a.weekOutput}>
-                  <Text>{w.output}</Text>
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {/* Engagement types */}
-      <section className={`wrap ${s.section}`} aria-labelledby="engage-heading">
+      {/* How it starts: two paragraphs at Body size, then the button */}
+      <section className={`wrap ${s.section}`} aria-labelledby="start-heading">
         <header className={s.sectionHead}>
-          <h2 id="engage-heading" className={s.sectionTitle}>
-            {page.engagementsHeading}
+          <h2 id="start-heading" className={s.sectionTitle}>
+            {page.startHeading}
           </h2>
         </header>
-        <ul className={a.engagements}>
-          {page.engagements.map((e) => (
-            <li key={e.name} id={e.id} className={a.engagement}>
-              <h3 className={a.engagementName}>
-                <Text>{e.name}</Text>
-              </h3>
-              <p className={a.engagementWhat}>
-                <Text>{e.what}</Text>
-              </p>
-              <p className={s.label}>{page.goodForLabel}</p>
-              <p className={a.engagementFor}>
-                <Text>{e.goodFor}</Text>
-              </p>
-              {e.cta && (
-                <Link href={e.cta.href} className={`btn btn-secondary ${a.engagementCta}`}>
-                  {e.cta.label}
-                </Link>
-              )}
-            </li>
+        <div className={a.start}>
+          {page.start.map((t, k) => (
+            <p key={k}>
+              <Text>{t}</Text>
+            </p>
           ))}
-        </ul>
+          <Link href={page.cta.href} className={`btn btn-primary ${a.startCta}`}>
+            {page.cta.label}
+          </Link>
+        </div>
       </section>
-
-      {/* Who I work with */}
-      <section className={`wrap ${s.section} ${a.who}`} aria-labelledby="who-heading">
-        <h2 id="who-heading" className={s.label}>
-          {page.whoHeading}
-        </h2>
-        <p className={a.whoText}>
-          <Text>{page.who}</Text>
-        </p>
-      </section>
-
-      <ClosingCta label={page.cta.label} href={page.cta.href} />
     </>
   );
 }
