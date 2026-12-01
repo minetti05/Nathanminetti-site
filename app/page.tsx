@@ -12,7 +12,7 @@ type Cta = { label: string; href: string };
 type HomeContent = {
   title: string;
   description: string;
-  hero: { headline: string; copy: string; primaryCta: Cta; secondaryCta: Cta };
+  hero: { headline: string; copy: string | string[]; primaryCta: Cta; secondaryCta: Cta };
   intro?: { draft?: boolean; text: string };
   believe?: { heading: string; paragraphs: string[] };
   whatIDo: {
@@ -120,9 +120,13 @@ export default function HomePage() {
           <Text>{hero.headline}</Text>
         </h1>
         <div className={styles.heroBody}>
-          <p className={styles.heroCopy}>
-            <Text>{hero.copy}</Text>
-          </p>
+          <div className={styles.heroCopy}>
+            {(Array.isArray(hero.copy) ? hero.copy : [hero.copy]).map((t, k) => (
+              <p key={k}>
+                <Text>{t}</Text>
+              </p>
+            ))}
+          </div>
           {intro?.text && (
             <p className={styles.proof}>
               <Text>{intro.text}</Text>
