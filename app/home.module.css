@@ -25,9 +25,9 @@
   margin-bottom: clamp(1rem, 0.5rem + 1.5vw, 2rem);
 }
 
-/* Cormorant at Heading size (36/26), not Display */
+/* Cormorant 400, 52px on desktop down to 34px on phones (its own size, set by request) */
 .heroHeadline {
-  font-size: var(--fs-heading);
+  font-size: clamp(2.125rem, 1.707rem + 1.714vw, 3.25rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -253,5 +253,12 @@
 @media (max-width: 62rem) {
   .heroInner {
     grid-column: 1 / -1;
+  }
+}
+
+/* The narrowest phones (under 375px): a touch smaller so the headline stays at four lines */
+@media (max-width: 23.4rem) {
+  .heroHeadline {
+    font-size: 2rem;
   }
 }
