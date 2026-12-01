@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Text } from "@/components/Text";
 import { getAllWork, getPage } from "@/lib/content";
 import u from "./uncredited.module.css";
+import { smartQuotes } from "@/lib/typography";
 
 type Uncredited = {
   title: string;
@@ -34,7 +35,7 @@ const page = getPage<Uncredited>("uncredited");
 // Unlisted: never in the nav or sitemap, and noindex whatever the launch setting.
 export const metadata: Metadata = {
   title: "Uncredited",
-  description: page.description,
+  description: smartQuotes(page.description),
   robots: { index: false, follow: false, nocache: true },
 };
 

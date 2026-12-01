@@ -1,8 +1,10 @@
 import { Fragment } from "react";
+import { smartQuotes } from "@/lib/typography";
 
 /**
  * Renders a line of content copy. Any [bracketed] part is shown as a visible
  * placeholder, so gaps in the content are impossible to miss on the site.
+ * Straight quotes and apostrophes are set as curly ones.
  */
 export function Text({ children }: { children?: string | null }) {
   if (!children) return null;
@@ -15,7 +17,7 @@ export function Text({ children }: { children?: string | null }) {
             {part}
           </span>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={i}>{smartQuotes(part)}</Fragment>
         ),
       )}
     </>

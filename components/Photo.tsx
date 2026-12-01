@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { smartQuotes } from "@/lib/typography";
 
 /**
  * One photograph at its original proportions, never cropped, recolored or rotated.
@@ -27,7 +28,7 @@ export function Photo({
   return (
     <Image
       src={src}
-      alt={alt}
+      alt={smartQuotes(alt)}
       width={width}
       height={height}
       sizes={sizes}

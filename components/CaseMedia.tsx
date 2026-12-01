@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./CaseMedia.module.css";
+import { smartQuotes } from "@/lib/typography";
 
 /**
  * The image for a case study card. Uses a supplied still, else the YouTube thumbnail
@@ -39,7 +40,7 @@ export function CaseMedia({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={current}
-        alt={alt}
+        alt={smartQuotes(alt)}
         className={styles.img}
         loading={priority ? "eager" : "lazy"}
         decoding="async"

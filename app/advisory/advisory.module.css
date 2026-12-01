@@ -29,8 +29,12 @@
 
 /* ---------- Challenges ---------- */
 
+/*
+ * Cards: one thin rule between cards only, with equal space (40px) above and below it.
+ * No rule under the group label or above the proof line.
+ */
 .group + .group {
-  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  margin-top: 4rem;
 }
 
 .groupHeading {
@@ -38,34 +42,43 @@
   font-size: var(--fs-small);
   font-weight: 500;
   color: var(--olive-text);
-  padding-bottom: 1rem;
-  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
 }
 
 .challenge {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);
-  row-gap: 1.5rem;
-  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  border-bottom: 1px solid var(--rule);
+  row-gap: 1.5rem; /* 24px between title and question when stacked */
+  padding-block: 2.5rem;
+}
+.challenge + .challenge {
+  border-top: 1px solid var(--rule);
 }
 .challenge:first-child {
   padding-top: 0;
 }
+.challenge:last-child {
+  padding-bottom: 0;
+}
 
+/* Number and title on one line, the number small, muted and top-aligned */
 .challengeHead {
   grid-column: 1 / span 5;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
 }
 
 .num {
-  display: block;
-  font-size: var(--fs-label);
+  flex: none;
+  min-width: 1ch;
+  padding-top: 0.45em; /* lines the number up with the top of the title's capitals */
+  font-size: var(--fs-small);
+  line-height: 1;
   font-weight: 500;
   color: var(--olive-text);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 1rem;
 }
 
 .challengeTitle {
@@ -93,21 +106,21 @@
 
 /* The client's question (Lead, in quotation marks, never italic), then the description (Body) */
 .question {
-  font-size: var(--fs-lead);
-  line-height: 1.4;
-  text-wrap: balance;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 34em;
 }
 .description {
-  margin-top: 1rem;
+  margin-top: 0.5rem; /* 8px: reads as the question's next line */
   font-size: var(--fs-body);
   line-height: 1.6;
   max-width: 34em;
 }
 
 .proof {
-  margin-top: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 1rem; /* 16px below the description, no rule */
   font-size: var(--fs-small);
 }
 .proofLabel {
@@ -115,15 +128,7 @@
   font-weight: 500;
 }
 
-/* The first group of cards: slightly tighter title leading */
-.challengeLead .challengeTitle {
-  font-size: var(--fs-heading);
-  line-height: 1.02;
-}
-.challenge:not(.challengeLead) .challengeTitle {
-  font-size: var(--fs-h3);
-  line-height: 1.12;
-}
+
 
 /* ---------- A typical first month ---------- */
 

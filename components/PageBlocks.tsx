@@ -4,6 +4,7 @@ import { CaseMedia } from "./CaseMedia";
 import { Text } from "./Text";
 import { caseImage, getAllWork } from "@/lib/content";
 import styles from "./page.module.css";
+import { smartQuotes } from "@/lib/typography";
 
 export { styles as pageStyles };
 
@@ -136,7 +137,7 @@ export function ClosingCta({ label, href }: { label: string; href: string }) {
   return (
     <section className={`wrap ${styles.cta}`}>
       <Link href={href} className={styles.ctaLink}>
-        {label}
+        {smartQuotes(label)}
       </Link>
     </section>
   );

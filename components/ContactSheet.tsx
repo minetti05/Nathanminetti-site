@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import v from "./ContactSheet.module.css";
+import { smartQuotes } from "@/lib/typography";
 
 type Img = { src: string; alt: string; width: number; height: number };
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -51,7 +52,7 @@ export function ContactSheet({ images }: { images: Img[] }) {
             <button type="button" className={v.sheetBtn} onClick={() => show(i)}>
               <Image
                 src={im.src}
-                alt={im.alt}
+                alt={smartQuotes(im.alt)}
                 width={im.width}
                 height={im.height}
                 sizes="(min-width: 48rem) 30vw, 46vw"
@@ -93,7 +94,7 @@ export function ContactSheet({ images }: { images: Img[] }) {
               <Image
                 key={cur.src}
                 src={cur.src}
-                alt={cur.alt}
+                alt={smartQuotes(cur.alt)}
                 width={cur.width}
                 height={cur.height}
                 sizes="100vw"

@@ -9,6 +9,7 @@ import { imageSize } from "image-size";
 import fs from "node:fs";
 import path from "node:path";
 import a from "./about.module.css";
+import { smartQuotes } from "@/lib/typography";
 
 type Role = { years: string; title: string; company: string; clients?: string };
 type About = {
@@ -77,7 +78,7 @@ export default function AboutPage() {
           ))}
           {page.partners && (
             <div className={a.partners}>
-              <h2 className={a.partnersHeading}>{page.partners.label}</h2>
+              <h2 className={a.partnersHeading}>{smartQuotes(page.partners.label)}</h2>
               <dl className={a.partnerGroups}>
                 {page.partners.groups.map((g) => (
                   <div key={g.name}>
