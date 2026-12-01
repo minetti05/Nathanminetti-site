@@ -24,8 +24,8 @@
   /*
    * Five text sizes, site-wide:
    *   display (Cormorant): page titles and closing lines
-   *   heading (Cormorant): section headings; also pull-quotes in Inter
-   *   lead    (Inter): intros, statements, case study text, list-entry names
+   *   heading (Cormorant): section headings
+   *   lead    (Inter): intros, statements, case study text, pull-quotes, list-entry names
    *   body    (Inter): running text, forms
    *   small   (Inter): labels, meta, navigation, footer
    */

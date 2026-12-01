@@ -15,7 +15,7 @@
 
 .momentText,
 .momentText p {
-  font-size: var(--fs-heading);
+  font-size: var(--fs-lead);
   line-height: 1.4;
   max-width: 34em;
 }

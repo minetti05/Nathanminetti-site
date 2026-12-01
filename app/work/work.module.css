@@ -371,7 +371,7 @@
   border: 0;
 }
 .pressQuote blockquote p {
-  font-size: var(--fs-heading) !important;
+  font-size: var(--fs-lead) !important;
   line-height: 1.35;
   max-width: 26em;
 }
