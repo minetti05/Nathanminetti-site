@@ -14,6 +14,7 @@ type HomeContent = {
   description: string;
   hero: { headline: string; copy: string; primaryCta: Cta; secondaryCta: Cta };
   intro?: { draft?: boolean; text: string };
+  believe?: { heading: string; paragraphs: string[] };
   whatIDo: {
     heading: string;
     items: { title: string; line: string; linkLabel: string; href: string; requires?: "brandsAndCulture" }[];
@@ -86,7 +87,7 @@ const jsonLd = {
 };
 
 export default function HomePage() {
-  const { hero, intro, whatIDo, selectedWork, photography, closing } = home;
+  const { hero, intro, believe, whatIDo, selectedWork, photography, closing } = home;
 
   const services = whatIDo.items.filter(
     (item) => !item.requires || siteConfig[item.requires].enabled,
@@ -135,6 +136,24 @@ export default function HomePage() {
           <p className={styles.introText}>
             <Text>{intro.text}</Text>
           </p>
+        </section>
+      )}
+
+      {/* What I believe */}
+      {believe && (
+        <section className={`wrap ${styles.section}`} aria-labelledby="believe-heading">
+          <header className={styles.sectionHead}>
+            <h2 id="believe-heading" className={styles.sectionTitle}>
+              {believe.heading}
+            </h2>
+          </header>
+          <div className={styles.believe}>
+            {believe.paragraphs.map((t, k) => (
+              <p key={k}>
+                <Text>{t}</Text>
+              </p>
+            ))}
+          </div>
         </section>
       )}
 

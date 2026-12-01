@@ -104,6 +104,17 @@
   font-weight: 500;
 }
 
+/* ---------- What I believe: plain text at Lead size ---------- */
+
+.believe {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  max-width: 36em;
+}
+.believe p + p {
+  margin-top: 1.25rem;
+}
+
 /* ---------- What I Do: two panels ---------- */
 
 .panels {
