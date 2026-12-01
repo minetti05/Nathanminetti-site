@@ -98,7 +98,7 @@
   border-bottom: 0;
 }
 
-/* Positioning lines: the workshop's argument, set in serif italic */
+/* Positioning lines: the workshop's argument */
 .lines {
   margin-top: 1.25rem;
   display: grid;
@@ -127,8 +127,8 @@
 }
 
 .flagshipTitle {
-  font-size: var(--fs-h1);
-  font-weight: 300;
+  font-size: var(--fs-heading);
+  font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.012em;
 }
@@ -225,7 +225,7 @@
 
 .workshopTitle {
   font-size: var(--fs-h2);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
 }
 .workshopHead .lines li {

@@ -1,0 +1,18 @@
+/*
+ * Inter-only comparison (hidden preview). Swaps the serif for Inter everywhere on the page,
+ * header and footer included. Headings use Inter medium, tightened at large sizes.
+ */
+.inter-only-marker {
+  display: none;
+}
+html:has(.inter-only-marker) {
+  --font-serif: var(--font-sans);
+}
+html:has(.inter-only-marker) :is(h1, h2, h3, h4, [class*="wordmark"], [class*="footerMark"], [class*="ctaLink"], [class*="nextTitle"]) {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+html:has(.inter-only-marker) :is(h1, [class*="heroHeadline"], [class*="closingHeadline"], [class*="ctaLink"]) {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}

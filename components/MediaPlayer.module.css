@@ -43,7 +43,7 @@
   left: 1.5rem;
   bottom: 1.25rem;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 1rem + 4vw, 5rem);
+  font-size: var(--fs-heading);
   line-height: 1;
   color: var(--olive);
 }

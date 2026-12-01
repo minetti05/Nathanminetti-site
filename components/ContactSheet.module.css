@@ -65,7 +65,7 @@
   letter-spacing: 0.04em;
 }
 .close {
-  font-size: 2rem;
+  font-size: var(--fs-heading);
   line-height: 1;
   width: 2.75rem;
   height: 2.75rem;
@@ -94,7 +94,7 @@
   transform: translateY(-50%);
   width: 3rem;
   height: 3rem;
-  font-size: 1.5rem;
+  font-size: var(--fs-lead);
   border: 0;
   background: none;
   color: inherit;

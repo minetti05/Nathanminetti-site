@@ -12,8 +12,8 @@
 }
 
 .title {
-  font-size: clamp(3.25rem, 0.5rem + 11vw, 12rem);
-  font-weight: 300;
+  font-size: var(--fs-display);
+  font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0.02em;
 }
@@ -21,7 +21,7 @@
 .logline {
   margin-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
   max-width: 30em;
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.35;
   padding-top: 1.5rem;
@@ -92,7 +92,7 @@
   max-width: 38em;
 }
 .country {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .credits {

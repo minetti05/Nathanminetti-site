@@ -21,14 +21,24 @@
   --font-serif: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --fs-display: clamp(2.875rem, 1.2rem + 5.4vw, 6.75rem); /* hero, closing line */
-  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
-  --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-  --fs-h3: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+  /*
+   * Five text sizes, site-wide:
+   *   display (Cormorant): page titles and closing lines
+   *   heading (Cormorant): section headings; also pull-quotes in Inter
+   *   lead    (Inter): intros, statements, case study text, list-entry names
+   *   body    (Inter): running text, forms
+   *   small   (Inter): labels, meta, navigation, footer
+   */
+  --fs-display: clamp(2.875rem, 1.4rem + 4.6vw, 5.5rem);
+  --fs-heading: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
   --fs-lead: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
-  --fs-body: 1.0625rem; /* 17px — brief minimum on desktop */
-  --fs-small: 0.9375rem; /* 15px */
-  --fs-label: 0.8125rem; /* 13px — minimum */
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-small: 0.875rem; /* 14px */
+  /* Older names, mapped onto the five sizes */
+  --fs-h1: var(--fs-display);
+  --fs-h2: var(--fs-heading);
+  --fs-h3: var(--fs-heading);
+  --fs-label: var(--fs-small);
 
   --lh-tight: 1.02;
   --lh-heading: 1.12;
@@ -85,6 +95,24 @@ h4 {
 p {
   margin: 0;
   text-wrap: pretty;
+}
+
+/* Two Inter weights only (regular, medium), and no italics anywhere */
+strong,
+b {
+  font-weight: 500;
+}
+em,
+i {
+  font-style: normal;
+}
+
+/* Form controls and buttons use the site's type, not the browser default (was Arial) */
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 a {
@@ -203,7 +231,7 @@ ol {
   color: var(--charcoal);
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 0.85em;
+  font-size: inherit;
   font-weight: 500;
   padding: 0.05em 0.35em;
   box-decoration-break: clone;

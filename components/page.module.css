@@ -23,7 +23,7 @@
   grid-column: 1 / -1;
   max-width: 14em;
   font-size: var(--fs-display);
-  font-weight: 300;
+  font-weight: 400;
   line-height: var(--lh-tight);
   letter-spacing: -0.015em;
 }
@@ -79,7 +79,7 @@
 .rowTitle {
   grid-column: 1 / span 4;
   font-size: var(--fs-h2);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -111,7 +111,7 @@
   max-width: 26rem;
 }
 .problem {
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-size: var(--fs-body);
   line-height: 1.55;
   max-width: 34em;
 }
@@ -168,9 +168,10 @@
 }
 .proofTitle {
   margin-top: 0.2rem;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.3;
   transition: color var(--t-fast) var(--ease);
 }
 
@@ -194,9 +195,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-h2);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.2;
 }
 .cloud li::after {
@@ -235,7 +236,7 @@
 .stepName {
   font-family: var(--font-serif);
   font-size: var(--fs-h2);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
 }
 
@@ -260,7 +261,7 @@
   display: inline-block;
   font-family: var(--font-serif);
   font-size: var(--fs-display);
-  font-weight: 300;
+  font-weight: 400;
   line-height: var(--lh-tight);
   letter-spacing: -0.015em;
   max-width: 13em;

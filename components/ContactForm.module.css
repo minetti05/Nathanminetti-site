@@ -31,7 +31,7 @@
   min-height: 48px;
   padding: 0.75rem 0.9rem;
   font: inherit;
-  font-size: 1rem; /* 16px: no zoom on iOS */
+  font-size: var(--fs-body); /* 17px: no zoom on iOS */
   color: var(--ink);
   background: transparent;
   border: 0;

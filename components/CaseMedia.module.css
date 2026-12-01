@@ -20,7 +20,7 @@
   right: 1.25rem;
   bottom: 1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  font-size: var(--fs-heading);
   line-height: 1;
   color: var(--olive); /* large type: olive is permitted at this size */
 }
