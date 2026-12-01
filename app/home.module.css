@@ -44,13 +44,6 @@
   margin-top: 0.75rem;
 }
 
-/* Proof line: under the subhead, above the buttons */
-.proof {
-  margin-top: 1rem;
-  font-size: var(--fs-small);
-  color: var(--olive-text);
-}
-
 .ctas {
   display: flex;
   flex-wrap: wrap;
@@ -196,8 +189,16 @@
   align-items: center;
 }
 
-.photoImg {
+.photoImgLink {
   grid-column: 1 / span 7;
+  display: block;
+}
+.photoImgLink:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+.photoImg {
+  display: block;
   width: 100%;
   height: auto; /* original aspect ratio, never cropped */
 }
@@ -219,7 +220,7 @@
   .workRow {
     grid-template-columns: minmax(0, 1fr);
   }
-  .photoImg,
+  .photoImgLink,
   .photoText {
     grid-column: 1 / -1;
   }

@@ -13,7 +13,6 @@ type HomeContent = {
   title: string;
   description: string;
   hero: { headline: string; copy: string | string[]; primaryCta: Cta; secondaryCta: Cta };
-  intro?: { draft?: boolean; text: string };
   believe?: { heading: string; paragraphs: string[] };
   whatIDo: {
     heading: string;
@@ -92,7 +91,7 @@ const jsonLd = {
 };
 
 export default function HomePage() {
-  const { hero, intro, believe, whatIDo, selectedWork, photography, closing } = home;
+  const { hero, believe, whatIDo, selectedWork, photography, closing } = home;
 
   const services = whatIDo.items.filter(
     (item) => !item.requires || siteConfig[item.requires].enabled,
@@ -127,11 +126,6 @@ export default function HomePage() {
               </p>
             ))}
           </div>
-          {intro?.text && (
-            <p className={styles.proof}>
-              <Text>{intro.text}</Text>
-            </p>
-          )}
           <div className={styles.ctas}>
             <Link href={hero.primaryCta.href} className="btn btn-primary">
               {hero.primaryCta.label}
@@ -143,6 +137,23 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* Selected Work: three cases, then a link to the Work index */}
+      <section className={`wrap ${styles.section}`} aria-labelledby="work-heading">
+        <header className={styles.sectionHead}>
+          <h2 id="work-heading" className={styles.sectionTitle}>
+            {selectedWork.heading}
+          </h2>
+        </header>
+        <div className={styles.workRow}>
+          {cases.map((c, i) => (
+            <WorkCard key={c.slug} c={c} priority={i === 0} />
+          ))}
+        </div>
+        <p className={styles.after}>
+          <ArrowLink href="/work">{selectedWork.linkLabel}</ArrowLink>
+        </p>
+      </section>
 
       {/* What I believe */}
       {believe && (
@@ -194,23 +205,6 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Selected Work: three cases, then a link to the Work index */}
-      <section className={`wrap ${styles.section}`} aria-labelledby="work-heading">
-        <header className={styles.sectionHead}>
-          <h2 id="work-heading" className={styles.sectionTitle}>
-            {selectedWork.heading}
-          </h2>
-        </header>
-        <div className={styles.workRow}>
-          {cases.map((c, i) => (
-            <WorkCard key={c.slug} c={c} priority={i === 0} />
-          ))}
-        </div>
-        <p className={styles.after}>
-          <ArrowLink href="/work">{selectedWork.linkLabel}</ArrowLink>
-        </p>
-      </section>
-
       {/* Photography: one image, one line, one link */}
       {leadProject && leadImage?.src && leadImage.width && leadImage.height && (
         <section className={`wrap ${styles.section}`} aria-labelledby="photo-heading">
@@ -220,15 +214,19 @@ export default function HomePage() {
             </h2>
           </header>
           <div className={styles.photo}>
-            {/* Shown at its original aspect ratio: never cropped. */}
-            <Photo
-              src={leadImage.src}
-              alt={leadImage.alt}
-              width={leadImage.width}
-              height={leadImage.height}
-              sizes="(min-width: 62rem) 58vw, 100vw"
-              className={styles.photoImg}
-            />
+            {/* Shown at its original aspect ratio, instant-film frame included: never cropped.
+                Links to the photo's series. */}
+            <Link href={`/photography/${leadProject.slug}`} className={styles.photoImgLink}>
+              <Photo
+                src={leadImage.src}
+                alt={leadImage.alt}
+                width={leadImage.width}
+                height={leadImage.height}
+                sizes="(min-width: 62rem) 58vw, 100vw"
+                className={styles.photoImg}
+              />
+              <span className="visually-hidden">, from the series {leadProject.title}</span>
+            </Link>
             <div className={styles.photoText}>
               <p className={styles.photoLine}>
                 <Text>{photography.line}</Text>

@@ -38,7 +38,7 @@ export function shareImage() {
           </div>
           <div style={{ width: 72, height: 1, background: "#202020", margin: "34px 0 30px" }} />
           <div style={{ fontFamily: "Inter", fontWeight: 400, fontSize: 36, lineHeight: 1.35, color: "#3a3a36" }}>
-            Brand partnerships, from the first call to the finished work.
+            Brand partnerships, advisory and workshops.
           </div>
         </div>
       </div>
