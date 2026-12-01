@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
-import { cardImage, getAllWork, getFeaturedWork, type CaseStudy } from "@/lib/content";
+import { cardImage, getAllWork, getFeaturedWork, getPage, type CaseStudy } from "@/lib/content";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = pageMeta(
@@ -60,6 +60,10 @@ async function Entry({ c, priority }: { c: CaseStudy; priority: boolean }) {
   );
 }
 
+const page = getPage<{ recognition: { heading: string; items: { award: string; project: string; href: string }[] } }>(
+  "work",
+);
+
 export default function WorkIndex() {
   // Newest first (brief section 6).
   const all = getAllWork();
@@ -72,6 +76,27 @@ export default function WorkIndex() {
       <header className={`wrap ${styles.pageHead}`}>
         <h1 className={styles.pageTitle}>Selected Work</h1>
       </header>
+
+      {/* Recognition, above the case studies */}
+      <section className={styles.recognition} aria-labelledby="recognition-heading">
+        <div className={`wrap ${styles.recognitionInner}`}>
+          <h2 id="recognition-heading" className={styles.recognitionLabel}>
+            {page.recognition.heading}
+          </h2>
+          <ul className={styles.awards}>
+            {page.recognition.items.map((a) => (
+              <li key={a.award + a.project} className={styles.award}>
+                <span className={styles.awardName}>
+                  <Text>{a.award}</Text>
+                </span>
+                <Link href={a.href} className={`stretched ${styles.awardProject}`}>
+                  <Text>{a.project}</Text>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="wrap" aria-label="Featured case studies">
         <ul className={styles.ledger}>

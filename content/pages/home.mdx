@@ -14,67 +14,49 @@ hero:
     label: "View selected work"
     href: "/work"
 
-# Short personal introduction, between the hero and What I Do.
+# One-line introduction, between the hero and What I Do.
 # draft: true shows a "Draft for approval" tag above it. Set to false once approved.
 intro:
   draft: false
-  text: "I'm Nathan Minetti, a Brooklyn-based business and marketing leader with 20 years in senior leadership and client partnership roles at holding companies such as Publicis Groupe, WPP and IPG, on brands including Visa, Coca-Cola, L'Oréal, Mastercard, Pfizer, Samsung and Walmart. My work has ranged from global account leadership to partnerships across entertainment, sport, tech and culture, with Disney, Warner Bros., Nickelodeon, FIFA, the Olympics, Apple, Google, TikTok and Fortnite, along with creators and musicians."
+  text: "20 years across global brands, agencies and entertainment, with partnerships including Disney, Warner Bros., FIFA, the Olympics, Google and TikTok."
 
 whatIDo:
   heading: "What I Do"
+  # Two panels side by side (stacked on phones): title, one line, link.
   items:
     - title: "Strategic Advisory"
       line: "Finding the opportunity others haven't connected yet."
-      body: "For brands, agencies and entertainment businesses with assets, partnerships or markets worth more than they're getting from them. I help find what's worth pursuing, bring the right people together and turn it into commercial progress, as a project, ongoing advisory or fractional leadership. I also help platforms, properties and creators bring the right brands to the table."
-      # A second link inside the card, after the body.
-      extraLink:
-        label: "Start with a two-week Partnership Audit."
-        href: "/advisory#partnership-audit"
       linkLabel: "Explore advisory"
       href: "/advisory"
     - title: "Executive Workshops"
       line: "Working sessions that end in decisions."
-      body: "Structured half-day or full-day sessions for leadership teams, each built around one decision: which partnerships to pursue, how to make a major moment pay off, what content will sell, or where your brand belongs in culture. Teams leave with ranked priorities, owners and next steps."
       linkLabel: "Explore workshops"
       href: "/workshops"
     # Shown only when brandsAndCulture.enabled is true in site.config.ts
     - title: "Brands & Culture"
       line: "An independent perspective on the relationship between brands, business and culture."
-      body: ""
       linkLabel: "Read Brands & Culture"
       href: "/brands-and-culture"
       requires: brandsAndCulture
+  # Below the panels
+  auditLink:
+    label: "Start with a two-week Partnership Audit"
+    href: "/advisory#partnership-audit"
 
 selectedWork:
   heading: "Selected Work"
-  # Featured case studies come from /content/work (featured: true, sorted by featuredOrder).
-  linkLabel: "View selected work"
-
-recognition:
-  heading: "Recognition"
-  # Each award is paired with its project. href links to the case study.
-  items:
-    - award: "Adweek Media Plan of the Year"
-      project: "ACC Boroughbreds"
-      href: "/work/acc-boroughbreds"
-    - award: "Gold Atlanta Addy"
-      project: "Walmart x Google: Background Joys"
-      href: "/work/walmart-background-joys"
-    - award: "Effie finalist"
-      project: "Amtrak: Get Carried Away"
-      href: "/work/amtrak-get-carried-away"
-    - award: "Effie nominee"
-      project: "L'Oréal Paris: Does What It Says"
-      href: "/work#loreal-paris-revitalift"
-    - award: "Vetty Award"
-      project: "Zoetis: Vet Tech Week"
-      href: "/work#zoetis-petcare"
+  # The three cases shown, in this order: image, client and title only.
+  cases:
+    - visa-global-partnerships
+    - walmart-background-joys
+    - acc-boroughbreds
+  linkLabel: "View all work"
 
 photography:
   heading: "Photography"
-  # Projects come from /content/photography. The one marked homepageLead is shown large.
-  # Hidden while photography.enabled is false in site.config.ts
-  linkLabel: "View all"
+  # One image (the lead series' homepageImage: the Cyclone), one line and a link.
+  line: "Brooklyn Holds Its Breath and three more series on instant film"
+  linkLabel: "View photography"
 
 closing:
   headline: "Let's explore what we can build together."

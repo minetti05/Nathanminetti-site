@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
-import { cardImage, getFeaturedWork, getPage, getPhotoProjects, type CaseStudy } from "@/lib/content";
+import { cardImage, getAllWork, getPage, getPhotoProjects, type CaseStudy } from "@/lib/content";
 import { siteConfig } from "@/site.config";
 import styles from "./home.module.css";
 
@@ -16,19 +16,11 @@ type HomeContent = {
   intro?: { draft?: boolean; text: string };
   whatIDo: {
     heading: string;
-    items: {
-      title: string;
-      line: string;
-      body?: string;
-      linkLabel: string;
-      href: string;
-      extraLink?: { label: string; href: string };
-      requires?: "brandsAndCulture";
-    }[];
+    items: { title: string; line: string; linkLabel: string; href: string; requires?: "brandsAndCulture" }[];
+    auditLink?: { label: string; href: string };
   };
-  selectedWork: { heading: string; linkLabel: string };
-  recognition: { heading: string; items: { award: string; project: string; href: string }[] };
-  photography: { heading: string; intro?: string; linkLabel: string };
+  selectedWork: { heading: string; cases: string[]; linkLabel: string };
+  photography: { heading: string; line: string; linkLabel: string };
   closing: { headline: string; cta: Cta };
 };
 
@@ -36,45 +28,34 @@ const home = getPage<HomeContent>("home");
 
 export const metadata: Metadata = pageMeta(home.title, home.description, { absolute: true });
 
-async function WorkEntry({ c, lead = false }: { c: CaseStudy; lead?: boolean }) {
+/** A homepage work card: image, client and title only. */
+async function WorkCard({ c, priority = false }: { c: CaseStudy; priority?: boolean }) {
   const img = await cardImage(c);
   return (
-    <article className={`${lead ? styles.workLead : styles.workItem} ${styles.workCard}`}>
+    <article className={styles.workCard}>
       <div className={styles.workMedia}>
-        {/* Decorative here: the linked title names the case. */}
-        {/* Cards always fill the 16:9 frame, album art included */}
-        <CaseMedia src={img?.src ?? null} alt="" fit="cover" client={c.client} priority={lead} />
+        {/* Decorative here: the linked title names the case. Cards fill the 16:9 frame. */}
+        <CaseMedia src={img?.src ?? null} alt="" fit="cover" client={c.client} priority={priority} />
       </div>
-      <div className={styles.workText}>
-        <p className={styles.workClient}>
-          <Text>{c.client}</Text>
-          {c.project && (
-            <>
-              <span aria-hidden="true"> · </span>
-              <Text>{c.project}</Text>
-            </>
-          )}
-        </p>
-        <h3 className={styles.workTitle}>
-          <Link href={`/work/${c.slug}`} className="stretched">
-            <Text>{c.title}</Text>
-          </Link>
-        </h3>
-        {(c.cardDek ?? c.dek) && (
-          <p className={styles.workDek}>
-            <Text>{c.cardDek ?? c.dek}</Text>
-          </p>
-        )}
-        <p className={styles.workMeta}>
-          <Text>{c.year}</Text>
-          <span aria-hidden="true"> · </span>
-          <Text>{c.agency}</Text>
-        </p>
-        <p className={styles.workRole}>
-          <Text>{c.role}</Text>
-        </p>
-      </div>
+      <p className={styles.workClient}>
+        <Text>{c.client}</Text>
+      </p>
+      <h3 className={styles.workTitle}>
+        <Link href={`/work/${c.slug}`} className="stretched">
+          <Text>{c.title}</Text>
+        </Link>
+      </h3>
     </article>
+  );
+}
+
+/** A text link with a trailing arrow; the arrow is hidden from screen readers. */
+function ArrowLink({ href, children, className = "" }: { href: string; children: string; className?: string }) {
+  return (
+    <Link href={href} className={`link ${styles.arrowLink} ${className}`}>
+      <Text>{children}</Text>
+      <span aria-hidden="true"> →</span>
+    </Link>
   );
 }
 
@@ -105,17 +86,17 @@ const jsonLd = {
 };
 
 export default function HomePage() {
-  const { hero, intro, whatIDo, selectedWork, recognition, photography, closing } = home;
+  const { hero, intro, whatIDo, selectedWork, photography, closing } = home;
 
   const services = whatIDo.items.filter(
     (item) => !item.requires || siteConfig[item.requires].enabled,
   );
-  const [leadCase, ...otherCases] = getFeaturedWork().slice(0, 7);
+  const all = getAllWork();
+  const cases = selectedWork.cases.flatMap((slug) => all.filter((c) => c.slug === slug));
   const projects = siteConfig.photography.enabled
     ? getPhotoProjects().filter((p) => p.images.length > 0)
     : [];
   const leadProject = projects.find((p) => p.homepageLead) ?? projects[0];
-  const otherProjects = projects.filter((p) => p !== leadProject);
   const leadImage =
     leadProject?.images.find((img) => img.file === leadProject.homepageImage) ?? leadProject?.images[0];
 
@@ -157,132 +138,81 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* What I Do */}
+      {/* What I Do: two panels, then the Partnership Audit link */}
       <section className={`wrap ${styles.section}`} aria-labelledby="what-heading">
         <header className={styles.sectionHead}>
           <h2 id="what-heading" className={styles.sectionTitle}>
             {whatIDo.heading}
           </h2>
         </header>
-        <ul className={styles.services}>
+        <ul className={styles.panels}>
           {services.map((s) => (
-            <li key={s.href}>
-              <div className={styles.service}>
-                <h3 className={styles.serviceTitle}>
-                  <Link href={s.href} className="stretched">
-                    <Text>{s.title}</Text>
-                  </Link>
-                </h3>
-                <div className={styles.serviceText}>
-                  <p className={styles.serviceLine}>
-                    <Text>{s.line}</Text>
-                  </p>
-                  {s.body && (
-                    <p className={styles.serviceBody}>
-                      <Text>{s.body}</Text>
-                    </p>
-                  )}
-                  {s.extraLink && (
-                    // Sits above the card's stretched link so it can be clicked on its own
-                    <p className={styles.serviceExtra}>
-                      <Link href={s.extraLink.href} className="link">
-                        <Text>{s.extraLink.label}</Text>
-                      </Link>
-                    </p>
-                  )}
-                  <span className={styles.serviceLink} aria-hidden="true">
-                    {s.linkLabel}
-                  </span>
-                </div>
-              </div>
+            <li key={s.href} className={styles.panel}>
+              <h3 className={styles.panelTitle}>
+                <Link href={s.href} className="stretched">
+                  <Text>{s.title}</Text>
+                </Link>
+              </h3>
+              <p className={styles.panelLine}>
+                <Text>{s.line}</Text>
+              </p>
+              {/* The whole panel is the link (named by its title); this label is visual only */}
+              <span className={styles.panelLink} aria-hidden="true">
+                {s.linkLabel} →
+              </span>
             </li>
           ))}
         </ul>
+        {whatIDo.auditLink && (
+          <p className={styles.after}>
+            <ArrowLink href={whatIDo.auditLink.href}>{whatIDo.auditLink.label}</ArrowLink>
+          </p>
+        )}
       </section>
 
-      {/* Selected Work */}
+      {/* Selected Work: three cases, then a link to the Work index */}
       <section className={`wrap ${styles.section}`} aria-labelledby="work-heading">
         <header className={styles.sectionHead}>
           <h2 id="work-heading" className={styles.sectionTitle}>
             {selectedWork.heading}
           </h2>
-          <Link href="/work" className={`link ${styles.sectionLink}`}>
-            {selectedWork.linkLabel}
-          </Link>
         </header>
-        {leadCase && <WorkEntry c={leadCase} lead />}
-        <div className={styles.workGrid}>
-          {otherCases.map((c) => (
-            <WorkEntry key={c.slug} c={c} />
+        <div className={styles.workRow}>
+          {cases.map((c, i) => (
+            <WorkCard key={c.slug} c={c} priority={i === 0} />
           ))}
         </div>
+        <p className={styles.after}>
+          <ArrowLink href="/work">{selectedWork.linkLabel}</ArrowLink>
+        </p>
       </section>
 
-      {/* Recognition */}
-      <section className={styles.recognition} aria-labelledby="recognition-heading">
-        <div className={`wrap ${styles.recognitionInner}`}>
-          <h2 id="recognition-heading" className={styles.recognitionLabel}>
-            {recognition.heading}
-          </h2>
-          <ul className={styles.awards}>
-            {recognition.items.map((a) => (
-              <li key={a.award + a.project} className={styles.award}>
-                <span className={styles.awardName}>
-                  <Text>{a.award}</Text>
-                </span>
-                <Link href={a.href} className={`stretched ${styles.awardProject}`}>
-                  <Text>{a.project}</Text>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Photography */}
-      {leadProject && (
+      {/* Photography: one image, one line, one link */}
+      {leadProject && leadImage?.src && leadImage.width && leadImage.height && (
         <section className={`wrap ${styles.section}`} aria-labelledby="photo-heading">
           <header className={styles.sectionHead}>
             <h2 id="photo-heading" className={styles.sectionTitle}>
               {photography.heading}
             </h2>
-            <Link href="/photography" className={`link ${styles.sectionLink}`}>
-              {photography.linkLabel}
-            </Link>
           </header>
-          {photography.intro && (
-            <p className={styles.photoIntro}>
-              <Text>{photography.intro}</Text>
-            </p>
-          )}
           <div className={styles.photo}>
-            <div className={styles.photoLead}>
-              {leadImage?.src && leadImage.width && leadImage.height && (
-                // Shown at its original aspect ratio: never cropped.
-                <Photo
-                  src={leadImage.src}
-                  alt={leadImage.alt}
-                  width={leadImage.width}
-                  height={leadImage.height}
-                  sizes="(min-width: 62rem) 66vw, 100vw"
-                  className={styles.photoImg}
-                />
-              )}
-              <h3 className={styles.photoTitle}>
-                <Link href={`/photography/${leadProject.slug}`} className="stretched">
-                  {leadProject.title}
-                </Link>
-              </h3>
+            {/* Shown at its original aspect ratio: never cropped. */}
+            <Photo
+              src={leadImage.src}
+              alt={leadImage.alt}
+              width={leadImage.width}
+              height={leadImage.height}
+              sizes="(min-width: 62rem) 58vw, 100vw"
+              className={styles.photoImg}
+            />
+            <div className={styles.photoText}>
+              <p className={styles.photoLine}>
+                <Text>{photography.line}</Text>
+              </p>
+              <p className={styles.photoMore}>
+                <ArrowLink href="/photography">{photography.linkLabel}</ArrowLink>
+              </p>
             </div>
-            <ol className={styles.photoIndex}>
-              {otherProjects.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/photography/${p.slug}`} className={styles.photoIndexLink}>
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
       )}
