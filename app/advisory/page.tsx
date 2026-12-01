@@ -67,7 +67,7 @@ export default function AdvisoryPage() {
                   <Text>{c.description}</Text>
                 </p>
                 {c.proof && c.proof.length > 0 && (
-                  // Compact text links to the case studies, e.g. "Proof: SpongeBob · Background Joys"
+                  // Compact text links to the case studies, e.g. "See: SpongeBob · Background Joys"
                   <p className={a.proof}>
                     <span className={a.proofLabel}>{L.proof}:</span>{" "}
                     {c.proof.map((p, k) => (
