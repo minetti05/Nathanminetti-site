@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/site.config";
+import { baseUrl, siteConfig } from "@/site.config";
 
 export default function robots(): MetadataRoute.Robots {
   if (!siteConfig.launch.indexable) {
@@ -14,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

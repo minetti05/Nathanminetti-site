@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getFeaturedWork, getPhotoProjects } from "@/lib/content";
-import { siteConfig } from "@/site.config";
+import { baseUrl, siteConfig } from "@/site.config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const u = (p: string) => `${siteConfig.url}${p}`;
+  const u = (p: string) => `${baseUrl}${p}`;
   const pages = ["", "/advisory", "/workshops", "/work", "/about", "/contact"];
   if (siteConfig.photography.enabled) pages.push("/photography");
   // Brands & Culture is never listed while hidden.

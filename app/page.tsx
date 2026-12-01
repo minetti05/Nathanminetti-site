@@ -5,7 +5,7 @@ import { Photo } from "@/components/Photo";
 import { CaseMedia } from "@/components/CaseMedia";
 import { Text } from "@/components/Text";
 import { cardImage, getAllWork, getPage, getPhotoProjects, type CaseStudy } from "@/lib/content";
-import { siteConfig } from "@/site.config";
+import { baseUrl, siteConfig } from "@/site.config";
 import styles from "./home.module.css";
 
 type Cta = { label: string; href: string };
@@ -73,20 +73,20 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${siteConfig.url}/#person`,
+      "@id": `${baseUrl}/#person`,
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: baseUrl,
       email: `mailto:${siteConfig.email}`,
       sameAs: [siteConfig.linkedin],
       address: { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
     },
     {
       "@type": "ProfessionalService",
-      "@id": `${siteConfig.url}/#practice`,
+      "@id": `${baseUrl}/#practice`,
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: baseUrl,
       description: home.description,
-      founder: { "@id": `${siteConfig.url}/#person` },
+      founder: { "@id": `${baseUrl}/#person` },
       address: { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
       email: siteConfig.email,
     },

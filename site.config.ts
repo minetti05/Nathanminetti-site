@@ -5,6 +5,8 @@
 export const siteConfig = {
   name: "Nathan Minetti",
   url: "https://nathanminetti.com",
+  /** Where the site lives until launch. Share images, canonical URLs and the sitemap use it while launch.indexable is false. */
+  previewUrl: "https://nathanminetti-site.vercel.app",
   email: "nathanminetti@gmail.com",
   linkedin: "https://www.linkedin.com/in/nathanminetti",
 
@@ -60,3 +62,9 @@ export function getNavItems(): NavItem[] {
 }
 
 export const contactItem: NavItem = { label: "Contact", href: "/contact" };
+
+/**
+ * The site's public address for metadata (share images, canonical URLs, sitemap, structured data):
+ * the Vercel address before launch, nathanminetti.com once launch.indexable is switched on.
+ */
+export const baseUrl = siteConfig.launch.indexable ? siteConfig.url : siteConfig.previewUrl;

@@ -6,17 +6,17 @@ import "@fontsource/cormorant-garamond/400.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { siteConfig } from "@/site.config";
+import { baseUrl, siteConfig } from "@/site.config";
 
 const indexable = siteConfig.launch.indexable;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(baseUrl),
   title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
   description:
     "I help brands and businesses grow through strategic partnerships, creative innovation and cultural collaboration.",
-  // Each page's canonical URL is its own path on nathanminetti.com.
+  // Each page's canonical URL is its own path on the public address (nathanminetti.com once launched).
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
