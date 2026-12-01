@@ -224,7 +224,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* Outside of work (photography): the last section before the footer */}
+      {/* Photography: the last section before the footer */}
       {leadProject && leadImage?.src && leadImage.width && leadImage.height && (
         <section className={`wrap ${styles.section}`} aria-labelledby="photo-heading">
           <header className={styles.sectionHead}>
