@@ -8,13 +8,12 @@ import a from "./advisory.module.css";
 
 type Challenge = {
   title: string;
-  /** Small line under the title naming who the challenge is for. */
-  audience?: string;
+  /** The client's question, shown in quotation marks at Lead size. */
+  question: string;
+  /** One or two sentences at Body size. */
+  description: string;
   draft?: boolean;
-  situation: string;
-  bring: string;
-  produces: string;
-  proof?: { work: string; label?: string; line?: string }[];
+  proof?: { work: string; label?: string }[];
 };
 
 type Advisory = {
@@ -27,7 +26,7 @@ type Advisory = {
   bringHeading: string;
   bring: string[];
   challengesHeading: string;
-  labels: { situation: string; bring: string; produces: string; proof: string };
+  labels: { proof: string };
   challenges: Challenge[];
   challengeGroups?: { heading: string; count: number }[];
   firstMonth?: {
@@ -83,7 +82,7 @@ export default function AdvisoryPage() {
         </div>
       </section>
 
-      {/* Four client challenges */}
+      {/* Where I help: five cards in two groups */}
       <section className={`wrap ${s.section}`} aria-labelledby="challenges-heading">
         <header className={s.sectionHead}>
           <h2 id="challenges-heading" className={s.sectionTitle}>
@@ -104,11 +103,6 @@ export default function AdvisoryPage() {
                 <span className={a.num} aria-hidden="true">
                   {i + 1}
                 </span>
-                {c.audience && (
-                  <p className={a.challengeAudience}>
-                    <Text>{c.audience}</Text>
-                  </p>
-                )}
                 <h4 className={a.challengeTitle}>
                   <Text>{c.title}</Text>
                 </h4>
@@ -119,26 +113,13 @@ export default function AdvisoryPage() {
                 )}
               </div>
               <div className={a.challengeBody}>
-                <dl className={a.facts}>
-                  <div>
-                    <dt className={s.label}>{L.situation}</dt>
-                    <dd>
-                      <Text>{c.situation}</Text>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className={s.label}>{L.bring}</dt>
-                    <dd>
-                      <Text>{c.bring}</Text>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className={s.label}>{L.produces}</dt>
-                    <dd>
-                      <Text>{c.produces}</Text>
-                    </dd>
-                  </div>
-                </dl>
+                {/* The question first (Lead size, in quotation marks), then the description (Body size) */}
+                <p className={a.question}>
+                  “<Text>{c.question}</Text>”
+                </p>
+                <p className={a.description}>
+                  <Text>{c.description}</Text>
+                </p>
                 {c.proof && c.proof.length > 0 && (
                   // Compact text links to the case studies, e.g. "Proof: Background Joys · SpongeBob"
                   <p className={a.proof}>

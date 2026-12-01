@@ -76,14 +76,6 @@
   max-width: 12em;
 }
 
-/* Eyebrow above the title, e.g. "For platforms, properties and creators" */
-.challengeAudience {
-  margin-bottom: 0.75rem;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  color: var(--olive-text);
-}
-
 .engagement[id] {
   scroll-margin-top: 6rem;
 }
@@ -99,17 +91,17 @@
   grid-column: 7 / span 6;
 }
 
-.facts {
-  margin: 0;
-  display: grid;
-  gap: 1.5rem;
-}
-.facts dd {
-  margin: 0;
-}
-.facts > div:first-child dd {
+/* The client's question (Lead, in quotation marks, never italic), then the description (Body) */
+.question {
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.description {
+  margin-top: 1rem;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  max-width: 34em;
 }
 
 .proof {
@@ -123,15 +115,10 @@
   font-weight: 500;
 }
 
-/* The first group of challenges carries a little more weight: larger title and lead line */
+/* The first group of cards: slightly tighter title leading */
 .challengeLead .challengeTitle {
   font-size: var(--fs-heading);
   line-height: 1.02;
-}
-.challengeLead .facts > div:first-child dd {
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  line-height: 1.45;
 }
 .challenge:not(.challengeLead) .challengeTitle {
   font-size: var(--fs-h3);
