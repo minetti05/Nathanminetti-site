@@ -116,7 +116,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Hero: small greeting, the headline at Heading size, one Lead line, then the buttons */}
+      {/* Hero: the headline, one Lead line, then the buttons */}
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-heading">
         <div className={styles.heroInner}>
           {hero.eyebrow && (
@@ -209,7 +209,22 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Photography: one image, one line, one link */}
+      {/* Closing */}
+      <section className={`wrap ${styles.closing}`} aria-labelledby="closing-heading">
+        <h2 id="closing-heading" className={styles.closingHeadline}>
+          <Text>{closing.headline}</Text>
+        </h2>
+        {closing.line && (
+          <p className={styles.closingLine}>
+            <Text>{closing.line}</Text>
+          </p>
+        )}
+        <Link href={closing.cta.href} className={`btn btn-primary ${styles.closingBtn}`}>
+          {closing.cta.label}
+        </Link>
+      </section>
+
+      {/* Outside of work (photography): the last section before the footer */}
       {leadProject && leadImage?.src && leadImage.width && leadImage.height && (
         <section className={`wrap ${styles.section}`} aria-labelledby="photo-heading">
           <header className={styles.sectionHead}>
@@ -242,21 +257,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Closing */}
-      <section className={`wrap ${styles.closing}`} aria-labelledby="closing-heading">
-        <h2 id="closing-heading" className={styles.closingHeadline}>
-          <Text>{closing.headline}</Text>
-        </h2>
-        {closing.line && (
-          <p className={styles.closingLine}>
-            <Text>{closing.line}</Text>
-          </p>
-        )}
-        <Link href={closing.cta.href} className={`btn btn-primary ${styles.closingBtn}`}>
-          {closing.cta.label}
-        </Link>
-      </section>
     </>
   );
 }
