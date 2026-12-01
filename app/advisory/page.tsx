@@ -38,7 +38,7 @@ type Advisory = {
     weeks: { label: string; stage: string; what: string; output: string }[];
   };
   engagementsHeading: string;
-  engagements: { name: string; id?: string; what: string; goodFor: string }[];
+  engagements: { name: string; id?: string; what: string; goodFor: string; cta?: { label: string; href: string } }[];
   goodForLabel: string;
   whoHeading: string;
   who: string;
@@ -215,6 +215,11 @@ export default function AdvisoryPage() {
               <p className={a.engagementFor}>
                 <Text>{e.goodFor}</Text>
               </p>
+              {e.cta && (
+                <Link href={e.cta.href} className={`btn btn-secondary ${a.engagementCta}`}>
+                  {e.cta.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
