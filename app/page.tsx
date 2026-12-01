@@ -123,6 +123,11 @@ export default function HomePage() {
           <p className={styles.heroCopy}>
             <Text>{hero.copy}</Text>
           </p>
+          {intro?.text && (
+            <p className={styles.proof}>
+              <Text>{intro.text}</Text>
+            </p>
+          )}
           <div className={styles.ctas}>
             <Link href={hero.primaryCta.href} className="btn btn-primary">
               {hero.primaryCta.label}
@@ -134,15 +139,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Introduction */}
-      {intro?.text && (
-        <section className={`wrap ${styles.intro}`} aria-label="Introduction">
-          {intro.draft && <p className={`ph ${styles.draftTag}`}>Draft for approval</p>}
-          <p className={styles.introText}>
-            <Text>{intro.text}</Text>
-          </p>
-        </section>
-      )}
 
       {/* What I believe */}
       {believe && (

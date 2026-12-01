@@ -41,36 +41,18 @@
   max-width: 34em;
 }
 
+/* Proof line: under the subhead, above the buttons */
+.proof {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: var(--olive-text);
+}
+
 .ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
-}
-
-/* ---------- Introduction ---------- */
-
-.intro {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  padding-top: var(--section);
-}
-
-.draftTag {
-  grid-column: 1 / span 3;
-  align-self: start;
-  justify-self: start;
-  margin-top: 0.6rem;
-  font-size: var(--fs-label);
-}
-
-/* Desktop: the proof line sits in the subhead's column, right under the buttons */
-.introText {
-  grid-column: 7 / span 6;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
-  max-width: 38em;
 }
 
 /* ---------- Section frame ---------- */
@@ -270,26 +252,9 @@
   .heroBody > * {
     grid-column: 4 / -1;
   }
-  .draftTag {
-    grid-column: 1 / -1;
-    margin: 0 0 1rem;
-  }
-  .introText {
-    grid-column: 4 / -1;
-  }
-}
-
-/* Above phone width the proof line follows the buttons at half the usual gap */
-@media (min-width: 48.0625rem) {
-  .intro {
-    padding-top: calc(var(--section) / 2);
-  }
 }
 
 @media (max-width: 48rem) {
-  .introText {
-    grid-column: 1 / -1;
-  }
   .heroHeadline,
   .heroBody > * {
     grid-column: 1 / -1;

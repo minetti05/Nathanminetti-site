@@ -17,12 +17,13 @@ type Challenge = {
 };
 
 type Advisory = {
+  sub?: string;
   title: string;
   description: string;
   eyebrow: string;
   headline: string;
   intro: string;
-  pov: string;
+  pov?: string;
   bringHeading: string;
   bring: string[];
   challengesHeading: string;
@@ -63,14 +64,19 @@ export default function AdvisoryPage() {
   });
   return (
     <>
-      <PageIntro eyebrow={page.eyebrow} title={page.headline} lead={page.intro} />
+      <PageIntro eyebrow={page.eyebrow} title={page.headline} sub={page.sub} lead={page.intro} />
 
-      {/* Point of view + what I bring */}
-      <section className={`wrap ${s.section} ${a.pov}`} aria-label="Point of view">
-        <p className={a.povText}>
-          <Text>{page.pov}</Text>
-        </p>
-        <div className={a.bring}>
+      {/* What I bring: follows the intro directly, in the same column (an optional point of view sits to its left) */}
+      <section
+        className={`wrap ${a.pov} ${page.pov ? s.section : a.bringOnly}`}
+        aria-label={page.pov ? "Point of view" : page.bringHeading}
+      >
+        {page.pov && (
+          <p className={a.povText}>
+            <Text>{page.pov}</Text>
+          </p>
+        )}
+        <div className={page.pov ? a.bring : a.bringUnderIntro}>
           <h2 className={s.label}>{page.bringHeading}</h2>
           <ul className={a.bringList}>
             {page.bring.map((b) => (

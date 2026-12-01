@@ -20,6 +20,14 @@
   padding-top: 0.6rem;
 }
 
+/* Without a point of view, What I bring sits right under the intro, in the intro's column */
+.bringOnly {
+  padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.bringUnderIntro {
+  grid-column: 7 / span 6;
+}
+
 .bringList li {
   padding-block: 0.6rem;
   border-top: 1px solid var(--rule);
@@ -209,6 +217,7 @@
 @media (max-width: 62rem) {
   .povText,
   .bring,
+  .bringUnderIntro,
   .challengeHead,
   .challengeBody {
     grid-column: 1 / -1;
