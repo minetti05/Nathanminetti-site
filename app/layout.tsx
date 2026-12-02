@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
   description:
-    "I help brands and businesses grow through strategic partnerships, creative innovation and cultural collaboration.",
+    "20 years working with brands like Visa, Walmart and Coca-Cola. Now Nathan Minetti helps companies build partnerships that work, as an advisor and through workshops.",
   // Each page's canonical URL is its own path on the public address (nathanminetti.com once launched).
   alternates: { canonical: "./" },
   openGraph: {

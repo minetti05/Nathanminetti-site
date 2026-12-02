@@ -8,7 +8,7 @@ import styles from "./work.module.css";
 
 export const metadata: Metadata = pageMeta(
   "Selected Work",
-  "Case studies in strategic partnerships, creative innovation and cultural collaboration for Walmart, Mastercard, Amtrak, Coca-Cola and more.",
+  "Case studies from 20 years of brand partnerships and campaigns for Visa, Walmart, Mastercard, Amtrak, Coca-Cola and more.",
 );
 
 const watchUrl = (c: CaseStudy, id?: string) => {
