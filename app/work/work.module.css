@@ -394,7 +394,7 @@
 }
 
 .pressDate {
-  margin-left: 0.75rem;
+  margin-left: 0.5rem;
   font-size: var(--fs-small);
   color: var(--olive-text);
 }

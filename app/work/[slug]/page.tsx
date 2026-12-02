@@ -201,7 +201,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       {p.outlet} <Text>{p.url}</Text>
                     </>
                   )}
-                  {p.date && <span className={styles.pressDate}>{p.date}</span>}
+                  {p.date && (
+                    <>
+                      {" "}
+                      <span className={styles.pressDate}>{p.date}</span>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
