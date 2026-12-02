@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { aboutJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { ClosingCta, DraftTag, pageStyles as s } from "@/components/PageBlocks";
@@ -45,6 +47,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd data={aboutJsonLd()} />
       <header className={`wrap ${a.head}`}>
         <h1 className={a.title}>
           <Text>{page.headline}</Text>

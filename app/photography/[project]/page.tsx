@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { photoJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,6 +49,7 @@ export default async function Gallery({ params }: { params: Promise<{ project: s
 
   return (
     <article>
+      <JsonLd data={photoJsonLd(p)} />
       <header className={`wrap ${styles.galleryHead}`}>
         <p className={styles.kicker}>
           <Link href="/photography" className={styles.kickerLink}>

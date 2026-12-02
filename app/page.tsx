@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { homeJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
@@ -110,11 +112,15 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // JSON.stringify output with "<" escaped, so the content can't close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      {/* Before launch: the original structured data, unchanged. At launch: the fuller graph. */}
+      {!siteConfig.launch.indexable && (
+        <script
+          type="application/ld+json"
+          // JSON.stringify output with "<" escaped, so the content can't close the script tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
+      <JsonLd data={homeJsonLd()} />
 
       {/* Hero: the headline, one Lead line, then the buttons */}
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-heading">

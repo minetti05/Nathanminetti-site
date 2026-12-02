@@ -12,8 +12,17 @@ export default function robots(): MetadataRoute.Robots {
       ],
     };
   }
+  const { searchAgents, trainingAgents, trainingBots } = siteConfig.launch;
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      // Search engines and AI search and retrieval agents
+      { userAgent: [...searchAgents], allow: "/", disallow: ["/api/"] },
+      // AI training crawlers
+      trainingBots === "allow"
+        ? { userAgent: [...trainingAgents], allow: "/", disallow: ["/api/"] }
+        : { userAgent: [...trainingAgents], disallow: "/" },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

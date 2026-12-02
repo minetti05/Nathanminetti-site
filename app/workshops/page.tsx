@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { practiceJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import { DraftTag, PageIntro, pageStyles as s } from "@/components/PageBlocks";
 import { Text } from "@/components/Text";
@@ -136,6 +138,7 @@ export default function WorkshopsPage() {
 
   return (
     <>
+      <JsonLd data={practiceJsonLd("/workshops")} />
       <PageIntro eyebrow={page.eyebrow} title={page.headline} lead={page.intro} />
 
       {/* How the workshops work */}

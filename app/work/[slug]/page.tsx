@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { caseJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -57,6 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <article>
+      <JsonLd data={await caseJsonLd(c)} />
       <header className={`wrap ${styles.caseHead}`}>
         <p className={styles.kicker}>
           <Link href="/work" className={styles.kickerLink}>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { practiceJsonLd } from "@/lib/structuredData";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { PageIntro, pageStyles as s } from "@/components/PageBlocks";
@@ -42,6 +44,7 @@ export default function AdvisoryPage() {
   const L = page.labels;
   return (
     <>
+      <JsonLd data={practiceJsonLd("/advisory")} />
       <PageIntro eyebrow={page.eyebrow} title={page.headline} sub={page.sub} lead={page.intro} />
 
       {/* Where I can help: four numbered cards, each titled by the client's question */}

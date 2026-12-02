@@ -23,6 +23,25 @@ export const siteConfig = {
      * stay blocked. Pages keep their noindex tag either way. Empty the list to close it.
      */
     reviewAgents: ["Claude-User"],
+
+    /**
+     * After launch only. Search engines and AI search and retrieval agents, named and allowed
+     * in robots.txt (everything else is allowed too, through the "*" rule).
+     */
+    searchAgents: [
+      "Googlebot",
+      "Bingbot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Perplexity-User",
+    ],
+    /** Crawlers that collect pages to train AI models. */
+    trainingAgents: ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"],
+    /** "allow" or "block" the training crawlers after launch. NATHAN TO CHOOSE. */
+    trainingBots: "block" as "allow" | "block",
   },
 
   /**
