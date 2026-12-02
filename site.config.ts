@@ -40,8 +40,8 @@ export const siteConfig = {
     ],
     /** Crawlers that collect pages to train AI models. */
     trainingAgents: ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"],
-    /** "allow" or "block" the training crawlers after launch. NATHAN TO CHOOSE. */
-    trainingBots: "block" as "allow" | "block",
+    /** "allow" or "block" the training crawlers after launch. Nathan chose allow (2026-12-02). */
+    trainingBots: "allow" as "allow" | "block",
   },
 
   /**
