@@ -15,7 +15,7 @@ export const siteConfig = {
    * Switch to true only on launch day, once nathanminetti.com points at Vercel.
    */
   launch: {
-    indexable: false,
+    indexable: true,
     /**
      * Before launch, these user agents may still read the site so it can be reviewed.
      * Claude-User is the fetcher Claude uses when you ask it to look at a page; it is not
