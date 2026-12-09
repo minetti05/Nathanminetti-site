@@ -85,8 +85,9 @@ export function practiceNode() {
 
 const graph = (...nodes: object[]) => ({ "@context": ctx, "@graph": nodes });
 
-export function homeJsonLd() {
+export function homeJsonLd(photo?: PhotoImage) {
   return graph(
+    ...(photo ? [photoImageObject(photo)] : []),
     {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
@@ -140,6 +141,50 @@ export async function caseJsonLd(c: CaseStudy) {
   };
 }
 
+type PhotoImage = PhotoProject["images"][number];
+
+/** Licensing details Google reads for image metadata. */
+export const photoLicenseUrl = () => abs("/photography#license");
+export const photoLicensePage = () => abs("/contact?via=photography");
+
+/** One photograph as an ImageObject, with creator, credit, copyright and licence details. */
+export function photoImageObject(img: PhotoImage) {
+  return {
+    "@type": "ImageObject",
+    contentUrl: abs(img.src ?? ""),
+    description: q(img.alt),
+    // Pixel size, as schema.org QuantitativeValue (E37 = pixel)
+    ...(img.width
+      ? {
+          width: { "@type": "QuantitativeValue", value: img.width, unitCode: "E37" },
+          height: { "@type": "QuantitativeValue", value: img.height, unitCode: "E37" },
+        }
+      : {}),
+    creator: { "@type": "Person", name: siteConfig.name, url: baseUrl },
+    creditText: siteConfig.name,
+    copyrightNotice: `© ${siteConfig.name}`,
+    license: photoLicenseUrl(),
+    acquireLicensePage: photoLicensePage(),
+  };
+}
+
+/** The photography index: each series with the frames shown on the page. */
+export function photoIndexJsonLd(projects: PhotoProject[], shown = 3) {
+  return {
+    "@context": ctx,
+    "@type": "CollectionPage",
+    name: "Photography",
+    url: abs("/photography"),
+    hasPart: projects.map((p) => ({
+      "@type": "ImageGallery",
+      name: q(p.title),
+      url: abs(`/photography/${p.slug}`),
+      creator: { "@type": "Person", name: siteConfig.name, url: baseUrl },
+      image: p.images.slice(0, shown).map(photoImageObject),
+    })),
+  };
+}
+
 export function photoJsonLd(p: PhotoProject) {
   const creator = { "@type": "Person", "@id": personId(), name: siteConfig.name, url: baseUrl };
   return {
@@ -150,20 +195,7 @@ export function photoJsonLd(p: PhotoProject) {
     url: abs(`/photography/${p.slug}`),
     creator,
     isPartOf: { "@type": "CollectionPage", name: "Photography", url: abs("/photography") },
-    image: p.images.map((img) => ({
-      "@type": "ImageObject",
-      contentUrl: abs(img.src ?? ""),
-      description: q(img.alt),
-      // Pixel size, as schema.org QuantitativeValue (E37 = pixel)
-      ...(img.width
-        ? {
-            width: { "@type": "QuantitativeValue", value: img.width, unitCode: "E37" },
-            height: { "@type": "QuantitativeValue", value: img.height, unitCode: "E37" },
-          }
-        : {}),
-      creator: { "@id": personId() },
-      creditText: siteConfig.name,
-    })),
+    image: p.images.map(photoImageObject),
   };
 }
 

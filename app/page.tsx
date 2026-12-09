@@ -120,7 +120,7 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       )}
-      <JsonLd data={homeJsonLd()} />
+      <JsonLd data={homeJsonLd(leadImage)} />
 
       {/* Hero: the headline, one Lead line, then the buttons */}
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-heading">

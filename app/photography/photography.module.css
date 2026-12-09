@@ -213,3 +213,16 @@
     margin-top: 1.5rem;
   }
 }
+
+/* Copyright and licensing line at the foot of the index; the target of #license. */
+.license {
+  margin-top: 2.5rem;
+  font-size: var(--fs-small);
+  color: var(--olive-text);
+  scroll-margin-top: 6rem;
+}
+.license a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

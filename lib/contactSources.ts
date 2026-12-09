@@ -8,6 +8,7 @@ export const CONTACT_SOURCES: Record<string, string> = {
   "partnership-audit": "Partnership Audit",
   workshops: "Workshops",
   uncredited: "UNCREDITED",
+  photography: "Photography",
 };
 
 /** Links shared before the form was simplified used ?inquiry=<type>; map those too. */

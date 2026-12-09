@@ -6,6 +6,8 @@ import { DraftTag } from "@/components/PageBlocks";
 import { Photo } from "@/components/Photo";
 import { Text } from "@/components/Text";
 import { getPage, getPhotoProjects } from "@/lib/content";
+import { JsonLd } from "@/components/JsonLd";
+import { photoIndexJsonLd } from "@/lib/structuredData";
 import { siteConfig } from "@/site.config";
 import styles from "./photography.module.css";
 
@@ -27,6 +29,7 @@ export default function PhotographyIndex() {
 
   return (
     <>
+      <JsonLd data={photoIndexJsonLd(projects)} />
       <header className={`wrap ${styles.head}`}>
         <h1 className={styles.title}>{page.title}</h1>
         {page.intro && (
@@ -77,6 +80,11 @@ export default function PhotographyIndex() {
           </li>
         ))}
       </ol>
+
+      <p id="license" className={`wrap ${styles.license}`}>
+        All photographs © Nathan Minetti. For prints or licensing,{" "}
+        <Link href="/contact?via=photography">get in touch</Link>.
+      </p>
     </>
   );
 }
